@@ -175,13 +175,18 @@ const navLinks=[...navList.querySelectorAll('a')];
 const countEl=document.getElementById('count'), still=document.getElementById('still'), weatherTools=document.querySelector('.wx');
 const actions=[...main.querySelectorAll('[data-act]')];
 let tour=0, cur=-1, landReady=false, overviewReady=false, sceneAvailable=true;
-let bounds=[];
-function measureTour(){
+let bounds=[],scrollSection=0,sectionFraction=0;
+function measureTour(keepPosition=false){
+  const previousSection=scrollSection,previousFraction=sectionFraction;
   const scroll=window.scrollY;
   bounds=sections.map(section=>{
     const rect=section.getBoundingClientRect(), page=section.firstElementChild.offsetHeight;
     return {start:rect.top+scroll, end:rect.bottom+scroll, page:Math.max(1,page)};
   });
+  if(keepPosition){
+    const b=bounds[previousSection];
+    window.scrollTo({top:b.start+(b.end-b.start)*previousFraction,behavior:'instant'});
+  }
   updateTour();
 }
 function syncView(){
@@ -194,6 +199,8 @@ function syncView(){
 function updateTour(){
   const y=window.scrollY, first=bounds.findIndex(b=>b.end>y);
   const i=first<0?N-1:first, b=bounds[i];
+  scrollSection=i;
+  sectionFraction=Math.max(0,Math.min(1,(y-b.start)/(b.end-b.start)));
   tour=Math.min(N-1,i+Math.max(0,Math.min(1,1-(b.end-y)/b.page)));
   const next=Math.round(tour);
   if(next===cur) return;
@@ -213,9 +220,9 @@ function updateTour(){
   syncView();
 }
 measureTour();
-addEventListener('resize',measureTour);
+addEventListener('resize',()=>measureTour(true));
 addEventListener('scroll',updateTour,{passive:true});
-addEventListener('pageshow',measureTour);
+addEventListener('pageshow',()=>measureTour());
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const canvas=document.getElementById('stage');
@@ -233,11 +240,11 @@ renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const camera=new THREE.OrthographicCamera(-1,1,1,-1,1,1200);
-const DIR=new THREE.Vector3(1,0.86,1).normalize();
+const cameraDirection=new THREE.Vector3();
 scene.add(new THREE.HemisphereLight(0xf4f7ff,0xd3daf0,0.52));
 const sun=new THREE.DirectionalLight(0xffedd2,0.74); scene.add(sun); scene.add(sun.target);
 const SUN=new THREE.Vector3(-0.55,1,0.35).normalize();
-sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.0006; sun.shadow.radius=3;
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=3;
 const water=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshStandardMaterial({color:0xbfe0ee,roughness:1,metalness:0}));
 water.rotation.x=-Math.PI/2; water.position.y=-0.3; water.receiveShadow=true; scene.add(water);
 
@@ -621,8 +628,8 @@ function weather(dt,t){
 })();
 
 let W=0,H=0,mobile=false;
-function resize(){ W=window.innerWidth; H=window.innerHeight; mobile=W<=760; renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(W,H,false); }
-addEventListener('resize',resize); resize();
+function resize(){ W=window.innerWidth; H=window.innerHeight; mobile=W<=760; renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(W,H,false); measureShots(); }
+addEventListener('resize',resize);
 let mx=0,my=0,pen=0,pin=false; addEventListener('pointermove',e=>{ mx=e.clientX/W-.5; my=e.clientY/H-.5; pin=true; pen=Math.min(1,pen+Math.hypot(e.movementX||0,e.movementY||0)*.012); });
 const RAY=new THREE.Raycaster(), PL=new THREE.Plane(new THREE.Vector3(0,1,0),-3), PW=new THREE.Vector3(), NDC=new THREE.Vector2();
 
@@ -632,22 +639,66 @@ let focus=null; const fv=new THREE.Vector3();
 function act(i){ const h=HOUSES[i]; if(!h || !sceneAvailable || !h.actionReady) return; h.hop=1;
   h.parts.forEach(p=>{ if(p.mode==='spin') p.vel+=14*Math.sign(p.a); else if(p.mode==='kick') p.vel+=11; else p.amp=1; });
   FX.forEach(f=>{ if(f.h===h) f.burst(6); });
-  const p=h.parts[0]; if(reduce) return; focus={until:performance.now()+(window.__focusMs||2600),h:mobile?4.2:2.6,i,p}; }
+  const p=h.parts[0]; if(reduce) return; focus={until:performance.now()+(window.__focusMs||2600),i,p}; }
 main.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b){ act(+b.dataset.act); return; }
   if(e.target.closest('.card')) return; if(cur>=1&&cur<=HOUSES.length) act(cur-1); });
 
+// Each lens frames the architecture, independently of the size of the garden.
+// Widths, heights and target heights are in the same units as the exported models.
+const houseShots={
+  ForestHouse:{angle:-14,pitch:23,width:9.6,height:6.6,eye:2.2,detail:3.4},
+  PinkHouse:  {angle:18,pitch:23,width:9.4,height:6.6,eye:2.3,detail:3.0},
+  StoneHouse: {angle:32,pitch:22,width:10.0,height:7.3,eye:2.7,detail:3.4},
+  TreeHouse:  {angle:-39,pitch:25,width:10.2,height:9.0,eye:3.5,detail:2.9},
+  MillHouse:  {angle:14,pitch:19,width:6.8,height:6.6,eye:2.6,detail:4.1},
+  DomeHouse:  {angle:-12,pitch:26,width:10.0,height:6.0,eye:1.7,detail:3.8},
+  JunkHouse:  {angle:18,pitch:21,width:7.5,height:6.8,eye:2.6,detail:3.2},
+  LogHouse:   {angle:22,pitch:23,width:10.5,height:7.0,eye:2.2,detail:3.0},
+  BlueHouse:  {angle:18,pitch:22,width:10.2,height:7.5,eye:2.6,detail:3.1}
+};
+function measureShots(){
+  const headerBottom=document.querySelector('.bar').getBoundingClientRect().bottom;
+  const navTop=navList.getBoundingClientRect().top;
+  const sideBySide=!mobile || (H<=540 && W/H>1.45);
+  HOUSES.forEach((h,i)=>{
+    const wrap=sections[i+1].firstElementChild, card=wrap.firstElementChild;
+    const css=getComputedStyle(wrap), gutter=parseFloat(css.paddingLeft);
+    const left=sideBySide?gutter+card.offsetWidth+16:12;
+    const right=W-(sideBySide?gutter:12);
+    const top=headerBottom+10;
+    const bottom=sideBySide?navTop-8:H-parseFloat(css.paddingBottom)-card.offsetHeight-8;
+    const width=Math.max(1,right-left), height=Math.max(1,bottom-top);
+    const shot=houseShots[h.file];
+    h.framing={
+      x:(left+right)/(2*W)-.5, y:.5-(top+bottom)/(2*H),
+      halfHeight:Math.max(shot.width/width,shot.height/height)*H*.64,
+      detailHeight:Math.max(shot.detail/width,shot.detail/height)*H*.8
+    };
+  });
+}
+resize();
+const shotObserver=new ResizeObserver(measureShots);
+sections.forEach(s=>shotObserver.observe(s.querySelector('.card')));
+shotObserver.observe(document.querySelector('.bar'));
+shotObserver.observe(navList);
+const rad=Math.PI/180;
 function station(k,out){
   if(k<=0||k>HOUSES.length){
     // The two outer homes span 168 world units along the camera's horizontal axis.
     // Leave enough room for their markers on narrow portrait screens.
-    out.t.set(0,0,0); out.h=mobile?Math.max(100,102*H/W):92; out.shift=0; return;
+    out.t.set(0,0,0); out.h=mobile?Math.max(100,102*H/W):92; out.shift=0;
+    out.az=Math.PI/4; out.el=Math.atan(.86/Math.SQRT2);
+    out.x=mobile?0:.11; out.y=mobile?.18:0; return;
   }
-  const h=HOUSES[k-1], sx=h.max[0]-h.min[0], sy=h.max[1]-h.min[1], sz=h.max[2]-h.min[2];
-  out.t.set((h.min[0]+h.max[0])/2,h.min[1]+sy*0.4,(h.min[2]+h.max[2])/2);
-  out.h=Math.max(sx,sz,sy*1.2)*(mobile?1.25:0.5)+1.8; out.shift=1;
+  const h=HOUSES[k-1], shot=houseShots[h.file];
+  out.t.set(h.x,h.y+shot.eye,h.z);
+  out.h=h.framing.halfHeight; out.shift=1;
+  out.az=h.rot+shot.angle*rad; out.el=shot.pitch*rad;
+  out.x=h.framing.x; out.y=h.framing.y;
 }
 const A={t:new THREE.Vector3(),h:1,shift:0}, B={t:new THREE.Vector3(),h:1,shift:0}, T=new THREE.Vector3(), ct=new THREE.Vector3();
 let ch=100, first=true, last=performance.now(), shiftS=0, px=0, py=0, t0=last, lastU=0;
+let azimuth=0,elevation=0,screenX=0,screenY=0;
 function frame(now){
   const dt=Math.min(.5,(now-last)/1000); last=now; const k1=window.__snap||reduce?1:1-Math.exp(-dt*6), k2=1-Math.exp(-dt*3), t=(now-t0)/1000;
   if(!sceneAvailable) return;
@@ -660,21 +711,28 @@ function frame(now){
   let hh=Math.exp(Math.log(A.h)+(Math.log(B.h)-Math.log(A.h))*e); hh*=1+arc*Math.min(1.6,hop/70);
   let shift=A.shift+(B.shift-A.shift)*e;
   if(focus){ if(now>focus.until||Math.abs(u-lastU)>0.004&&now>focus.until-2200||Math.round(u)!==focus.i+1) focus=null;
-    else { focus.p.pivot.getWorldPosition(fv); T.copy(fv); hh=focus.h; } }
+    else { focus.p.pivot.getWorldPosition(fv); T.copy(fv); hh=Math.min(hh,HOUSES[focus.i].framing.detailHeight); } }
   lastU=u;
+  const blend=first?1:k1;
+  azimuth+=((A.az+(B.az-A.az)*e)-azimuth)*blend;
+  elevation+=((A.el+(B.el-A.el)*e)-elevation)*blend;
+  screenX+=((A.x+(B.x-A.x)*e)-screenX)*blend;
+  screenY+=((A.y+(B.y-A.y)*e)-screenY)*blend;
   if(first){ ct.copy(T); ch=hh; first=false; } else { ct.lerp(T,k1); ch+=(hh-ch)*k1; }
   shiftS+=(shift-shiftS)*k1; px+=(mx-px)*k2; py+=(my-py)*k2;
   const asp=W/H;
   camera.left=-ch*asp; camera.right=ch*asp; camera.top=ch; camera.bottom=-ch;
-  camera.position.copy(ct).addScaledVector(DIR,500); camera.lookAt(ct);
+  cameraDirection.set(Math.sin(azimuth)*Math.cos(elevation),Math.sin(elevation),Math.cos(azimuth)*Math.cos(elevation));
+  camera.position.copy(ct).addScaledVector(cameraDirection,500); camera.lookAt(ct);
   if(!reduce){ camera.translateX(-px*ch*0.08); camera.translateY(py*ch*0.08); }
-  if(mobile) camera.setViewOffset(W,H,0,H*(0.18-0.02*shiftS),W,H);
-  else camera.setViewOffset(W,H,-W*(0.11+0.05*shiftS),H*0.04*shiftS,W,H);
+  camera.setViewOffset(W,H,-W*screenX,H*screenY,W,H);
   camera.updateProjectionMatrix(); UPX.value=2*ch/H;
   const ext=ch*Math.max(asp,1)*1.5+20, sc=sun.shadow.camera;
   sun.target.position.copy(ct); sun.position.copy(ct).addScaledVector(SUN,400);
   sc.left=-ext; sc.right=ext; sc.top=ext; sc.bottom=-ext; sc.near=50; sc.far=900; sc.updateProjectionMatrix();
-  sun.shadow.normalBias=ext/400;
+  const shadowTexel=2*ext/sun.shadow.mapSize.x;
+  sun.shadow.normalBias=shadowTexel*.6;
+  sun.shadow.bias=-shadowTexel*.4/(sc.far-sc.near);
   for(const h of HOUSES){
     h.hop*=Math.exp(-dt*3.2); const sq=1+Math.sin(t*14)*0.05*h.hop; h.group.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
     for(const p of h.parts){
