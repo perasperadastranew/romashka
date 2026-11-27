@@ -10,7 +10,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23e4502f'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(0 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(30 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(90 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(150 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(210 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(270 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(300 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(330 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5.6' fill='%23ffc94a'/%3E%3C/svg%3E">
 <style>html,body{margin:0;padding:0}</style>
 <title>КП Ромашковая долина</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 @font-face{font-family:"Cygre";src:url("fonts/Cygre-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Cygre";src:url("fonts/Cygre-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
@@ -26,7 +25,7 @@
   --accent:#e4502f;
   --mint:#58b892;
   --display:"Cygre","Golos Text",system-ui,sans-serif;
-  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Cygre",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --gutter:clamp(16px,3.2vw,44px);
 }
@@ -73,19 +72,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 section{display:block;min-height:0;height:190vh;height:190svh;padding:0}
 .pw{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:88px var(--gutter) 92px}
 @media (max-width:760px){ .pw{padding:76px var(--gutter) 84px} }
-/* desktop: bigger card */
 @media (min-width:761px){
- .card{max-width:min(400px,100%);min-height:min(560px,calc(100svh - 200px));padding:44px 40px 40px;gap:20px;border-radius:22px}
- .card .num{margin-bottom:6px}
- .card p{line-height:1.6}
- .card .meta,.card>.facts{margin-top:auto;padding-top:18px}
- .card .facts+.state,.card .meta+.btn{margin-top:4px}
- .card h1,.card h2{font-size:clamp(28px,2.6vw,38px)}
- .card p{font-size:16px}
- .num,.meta,.state{font-size:12.5px}
- .btn{font-size:12.5px;padding:10px 18px}
- .facts li{font-size:12.5px;padding:6px 12px}
- .logo{width:60px;height:60px} .logo .daisy{width:44px;height:44px}
+ .card{width:min(365px,100%);padding:26px 28px;gap:13px;border-radius:20px}
+ .card h1,.card h2{font-size:clamp(32px,3.1vw,46px);line-height:1.04;letter-spacing:-.04em}
+ .card p{font-size:15px;line-height:1.5}
 }
 @media (max-width:480px){ #count{display:none} }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -97,41 +87,73 @@ section{display:block;min-height:0;height:190vh;height:190svh;padding:0}
 .logo .daisy{width:38px;height:38px}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
 .facts li{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink);background:var(--bg);border-radius:999px;padding:5px 10px}
-main{cursor:pointer}
-.card{cursor:auto}
+.brand{text-decoration:none}
+.card{cursor:auto;background:#fffcf5;color:#28382e;box-shadow:0 1px 0 #ced5c9,0 14px 40px -24px #29423175}
+.card .num{color:#8d432a}.card .btn{min-height:40px;display:inline-flex;align-items:center;gap:12px;background:#ad4428;color:#fffaf2}
+.card .btn:hover{background:#8e341d}
+.card .facts{gap:4px}.facts li{background:#edf0e5;color:#424d41}
+.card p,.card .meta,.card .state{color:#586154}
+#top .card h1{max-width:10em;letter-spacing:-.045em}
+#top .facts{margin:3px 0 5px}
+#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#ebe8df}
+#stage,#wxc,.ts,.pins{visibility:hidden}
+body.live-view #stage,body.live-view #wxc,body.live-view .ts,body.live-view .pins{visibility:visible}
+body.live-view #still{visibility:hidden}
+body:not(.live-view) .pins{display:none}
+.wx[hidden],.card [hidden]{display:none}
+.btn[disabled]{cursor:default}
+.ts{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.nav a{min-height:36px;display:flex;align-items:center}
+.nav a:hover{background:#e9ecdf;color:#28382e}
+.nav a[aria-current="true"]{background:#354f40;color:white}
+@media (max-width:760px){
+ #still{top:0;height:61svh;object-position:center}
+ body{background:#eae8df}
+ .pw{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+ .card{width:min(360px,100%);gap:7px;padding:16px 18px;border-radius:16px}
+ .card h1,.card h2{font-size:clamp(24px,6.7vw,31px);letter-spacing:-.035em}
+ .nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+ .nav ol{max-width:100%}
+ .wx button{min-height:32px;padding-inline:8px}
+}
+@media (max-height:540px) and (orientation:landscape){
+ .pw{padding:50px var(--gutter) 57px}
+ .card{max-width:min(340px,55vw);padding:10px 16px;gap:4px}
+ .card h1,.card h2{font-size:23px}.card p{font-size:13px}
+ #top .facts{display:none}.nav{padding-bottom:5px}
+}
 </style>
 
 </head>
 <body>
+<img id="still" src="views/valley.webp" alt="Общий вид Ромашковой долины" fetchpriority="high">
 <canvas id="stage" aria-hidden="true"></canvas>
 <canvas id="wxc" aria-hidden="true"></canvas>
 <div class="ts ts-top" aria-hidden="true"></div><div class="ts ts-bot" aria-hidden="true"></div>
 
 <div class="bar">
-  <span class="brand"><svg class="daisy" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(0 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(90 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(120 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(150 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(180 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(210 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(240 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(270 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(300 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(330 20 20)"/></g><circle cx="20" cy="20" r="6.2" fill="#ffc94a"/><circle cx="18" cy="18.2" r="1.6" fill="#fff" opacity=".55"/></svg>Ромашковая долина</span>
-  <span class="wx" role="group" aria-label="Погода"><button type="button" id="wx-sun" data-wx="sun" aria-pressed="true">Ясно</button><button type="button" id="wx-rain" data-wx="rain" aria-pressed="false">Дождь</button><button type="button" id="wx-snow" data-wx="snow" aria-pressed="false">Снег</button></span>
-  <span id="count">Лот 00 / 09</span>
+  <a class="brand" href="#top" aria-label="Ромашковая долина — на генплан"><svg class="daisy" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(0 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(90 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(120 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(150 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(180 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(210 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(240 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(270 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(300 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(330 20 20)"/></g><circle cx="20" cy="20" r="6.2" fill="#ffc94a"/><circle cx="18" cy="18.2" r="1.6" fill="#fff" opacity=".55"/></svg>Ромашковая долина</a>
+  <span class="wx" hidden role="group" aria-label="Погода"><button type="button" id="wx-sun" data-wx="sun" aria-pressed="true">Ясно</button><button type="button" id="wx-rain" data-wx="rain" aria-pressed="false">Дождь</button><button type="button" id="wx-snow" data-wx="snow" aria-pressed="false">Снег</button></span>
+  <span id="count">Генплан</span>
 </div>
 
 <main id="main">
   <section id="top" data-st="0">
     <div class="card">
-      <div class="logo"><svg class="daisy" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(0 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(90 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(120 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(150 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(180 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(210 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(240 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(270 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(300 20 20)"/><ellipse cx="20" cy="9.5" rx="4.2" ry="8.5" transform="rotate(330 20 20)"/></g><circle cx="20" cy="20" r="6.2" fill="#ffc94a"/><circle cx="18" cy="18.2" r="1.6" fill="#fff" opacity=".55"/></svg></div>
-      <div class="num">9 лотов · сдан давно</div>
-      <h1>Коттеджный посёлок «Ромашковая долина»</h1>
+      <div class="num">Коттеджный посёлок · сдан давно</div>
+      <h1>Ромашковая долина</h1>
       <p>Девять домов и ни одного соседа сверху. До моря пять минут качения, до леса ноль.</p>
       <ul class="facts"><li>9 домов на 5,5 га</li><li>лес в шаговой доступности</li><li>парковки нет, машин тоже</li></ul>
-      <div class="state" id="loadState">Генплан загружается…</div>
+      <a class="btn" href="#foresthouse">Начать прогулку <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
 <div class="pins" id="pins"></div>
 
-<nav class="nav" aria-label="Лоты"><ol id="navList"></ol></nav>
+<nav class="nav" aria-label="Лоты"><ol id="navList"><li><a href="#top" aria-current="true">Генплан</a></li></ol></nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="vendor/three-r128.js"></script>
 <script>
 (function(){
 const HOUSES=[{"file":"ForestHouse","short":"Шалаш","name":"Шалаш-студия в лесу","text":"Свободная планировка: стен нет, есть скаты. Мох на крыше входит в стоимость и растёт бесплатно.","meta":"Вид на звёзды · отделка: брёвна","btn":"Покрутить телескоп","min":[-99.87,-0.24,15.24],"max":[-87.74,7.42,30.15],"x":-93.8,"z":24.85,"y":0.0,"rot":0.4363,"parts":[{"id":"telescope","p":[-3.2,1.05,1.4],"ax":[0,1,0],"mode":"kick","a":0.5,"w":0.5}]},{"file":"PinkHouse","short":"Розовый","name":"Розовый дом с палисадником","text":"Видовое жильё в один этаж. Дым над трубой завивается сам, ромашка на двери крутится по требованию.","meta":"Двор без машин · забор по периметру","btn":"Крутануть ромашку","min":[-80.74,-0.2,-15.2],"max":[-68.01,5.6,-4.51],"x":-74.55,"z":-10.15,"y":0.0,"rot":0.3491,"parts":[{"id":"daisy","p":[0.0,1.061,1.758],"ax":[0,0,1],"mode":"spin","a":0.5,"w":0}]},{"file":"StoneHouse","short":"Каменный","name":"Каменный особняк","text":"Толстые стены и плющ вместо фасадной подсветки. Сердце на кронштейне служит единственной вывеской в посёлке.","meta":"Ручей у крыльца · шпили: 2 шт.","btn":"Качнуть сердце","min":[-47.84,-0.35,-55.25],"max":[-33.63,5.94,-46.15],"x":-39.55,"z":-50.4,"y":0.0,"rot":0.1745,"parts":[{"id":"heart","p":[1.908,3.48,-0.067],"ax":[1,0,0],"mode":"swing","a":0.22,"w":1.8}]},{"file":"TreeHouse","short":"На клёне","name":"Пентхаус на клёне","text":"Самый высокий этаж в долине. Лифта нет, зато есть лестница вверх и горка вниз.","meta":"Потолки до кроны · круговая терраса","btn":"Развернуть флаг","min":[43.35,-2.81,-76.02],"max":[52.46,8.08,-66.88],"x":47.95,"z":-71.4,"y":0.0,"rot":0.55,"parts":[{"id":"flag","p":[0.1,7.2,-0.0],"ax":[0,1,0],"mode":"kick","a":0.45,"w":0.9}]},{"file":"MillHouse","short":"Мельница","name":"Лофт в мельнице","text":"Бывшее производственное здание. Лопасти работают как вентиляция и как достопримечательность.","meta":"Центр долины · дощатый настил","btn":"Раскрутить лопасти","min":[1.04,-0.04,0.57],"max":[5.19,5.78,3.9],"x":2.45,"z":2.1,"y":0.0,"rot":-0.3491,"parts":[{"id":"blades","p":[0,3.78,0.6],"ax":[0,0,1],"mode":"spin","a":0.9,"w":0}]},{"file":"DomeHouse","short":"Купол","name":"Дом-купол с огородом","text":"Ни одного угла: пыли негде прятаться. Морковь на грядке включена в договор.","meta":"Яблоня, груша, апельсин · мост через ручей","btn":"Проверить морковь","min":[25.22,-1.4,17.19],"max":[33.89,3.85,25.7],"x":30.45,"z":21.35,"y":0.0,"rot":-0.1745,"parts":[{"id":"carrots","p":[-3.8,0.06,0.9],"ax":[0,1,0],"mode":"bob","a":0.1,"w":2.2}]},{"file":"JunkHouse","short":"Батисфера","name":"Батисфера на сваях","text":"Жильё для тех, кто всё чинит сам. Вентиль крутится, часы идут, остальное в процессе.","meta":"Первая линия · состояние творческое","btn":"Крутить вентиль","min":[72.18,-0.05,44.4],"max":[78.09,5.65,48.46],"x":74.2,"z":45.85,"y":0.1,"rot":-0.6109,"parts":[{"id":"valve","p":[0.0,2.599,1.497],"ax":[0,0,1],"mode":"spin","a":0.7,"w":0},{"id":"hand","p":[0.0,3.89,1.061],"ax":[0,0,1],"mode":"spin","a":-1.6,"w":0}]},{"file":"LogHouse","short":"Сруб","name":"Сруб под соломой","text":"Экологичнее некуда: брёвна, солома и тыква под коньком. Сарай и вилы идут бонусом.","meta":"Участок с забором · две яблони","btn":"Качнуть тыкву","min":[-34.94,-0.25,66.81],"max":[-19.92,5.54,77.18],"x":-27.3,"z":73.85,"y":0.0,"rot":0.0873,"parts":[{"id":"pumpkin","p":[0.5,4.051,2.2],"ax":[0,0,1],"mode":"swing","a":0.16,"w":1.6}]},{"file":"BlueHouse","short":"С колоннами","name":"Особняк с колоннами","text":"Классика: портик, балюстрада, венок над входом. Для тех, кому важны статус и скамейка у пруда.","meta":"Пруд с отмелью · фонарь у дорожки","btn":"Крутануть венок","min":[-49.4,-0.36,31.92],"max":[-32.58,7.34,44.1],"x":-41.3,"z":40.6,"y":0.0,"rot":0.0,"parts":[{"id":"wreath","p":[0.0,3.9,0.87],"ax":[0,0,1],"mode":"spin","a":0.4,"w":0}]}];
@@ -139,9 +161,9 @@ const main=document.getElementById('main'), navList=document.getElementById('nav
 HOUSES.forEach((h,i)=>{
   const s=document.createElement('section'); s.dataset.st=i+1; s.id=h.file.toLowerCase();
   s.innerHTML='<div class="card"><div class="num">Лот '+String(i+1).padStart(2,'0')+' / 09</div><h2>'+h.name+'</h2><p>'+h.text+'</p>'+
-    '<div class="meta">'+h.meta+'</div><button class="btn" type="button" id="act-'+h.file.toLowerCase()+'" data-act="'+i+'">'+h.btn+' ↻</button><div class="state" data-h="'+i+'">Дом загружается…</div></div>';
+    '<div class="meta">'+h.meta+'</div><button class="btn" type="button" id="act-'+h.file.toLowerCase()+'" data-act="'+i+'" hidden>'+h.btn+' ↻</button></div>';
   main.appendChild(s);
-  const pin=document.createElement('a'); pin.className='pin'; pin.href='#'+s.id; pin.innerHTML='<b>'+(i+1)+'</b><span>'+h.short+'</span>'; document.getElementById('pins').appendChild(pin); h.pin=pin;
+  const pin=document.createElement('a'); pin.className='pin'; pin.href='#'+s.id; pin.setAttribute('aria-label','Лот '+(i+1)+'. '+h.name); pin.innerHTML='<b>'+(i+1)+'</b><span>'+h.short+'</span>'; document.getElementById('pins').appendChild(pin); h.pin=pin;
   const li=document.createElement('li'); li.innerHTML='<a href="#'+s.id+'">'+h.short+'</a>'; navList.appendChild(li);
 });
 const outro=document.createElement('section'); outro.dataset.st=HOUSES.length+1; outro.id='all';
@@ -150,13 +172,62 @@ main.appendChild(outro);
 const sections=[...document.querySelectorAll('section')], N=sections.length;
 sections.forEach(s=>{ const w=document.createElement('div'); w.className='pw'; while(s.firstChild) w.appendChild(s.firstChild); s.appendChild(w); });
 const navLinks=[...navList.querySelectorAll('a')];
-const countEl=document.getElementById('count'), loadEl=document.getElementById('loadState');
+const countEl=document.getElementById('count'), still=document.getElementById('still'), weatherTools=document.querySelector('.wx');
+const actions=[...main.querySelectorAll('[data-act]')];
+let tour=0, cur=-1, landReady=false, overviewReady=false, sceneAvailable=true;
+let bounds=[];
+function measureTour(){
+  const scroll=window.scrollY;
+  bounds=sections.map(section=>{
+    const rect=section.getBoundingClientRect(), page=section.firstElementChild.offsetHeight;
+    return {start:rect.top+scroll, end:rect.bottom+scroll, page:Math.max(1,page)};
+  });
+  updateTour();
+}
+function syncView(){
+  const house=HOUSES[cur-1];
+  const live=!!(sceneAvailable && landReady && (house?house.bodyReady:overviewReady));
+  document.body.classList.toggle('live-view',live);
+  weatherTools.hidden=!live;
+  if(house) actions[cur-1].hidden=!(live && house.actionReady);
+}
+function updateTour(){
+  const y=window.scrollY, first=bounds.findIndex(b=>b.end>y);
+  const i=first<0?N-1:first, b=bounds[i];
+  tour=Math.min(N-1,i+Math.max(0,Math.min(1,1-(b.end-y)/b.page)));
+  const next=Math.round(tour);
+  if(next===cur) return;
+  cur=next;
+  const house=HOUSES[cur-1], active=house?cur:(cur===0?0:-1);
+  countEl.textContent=house?'Лот '+String(cur).padStart(2,'0')+' / 09':cur===0?'Генплан':'Все лоты';
+  still.src='views/'+(house?house.file.toLowerCase():'valley')+'.webp';
+  still.alt=house?house.name:'Общий вид Ромашковой долины';
+  navLinks.forEach((link,i)=>{
+    if(i===active) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  });
+  const link=navLinks[active];
+  if(link && navList.scrollWidth>navList.clientWidth){
+    navList.scrollLeft=link.offsetLeft-navList.offsetLeft-(navList.clientWidth-link.offsetWidth)/2;
+  }
+  syncView();
+}
+measureTour();
+addEventListener('resize',measureTour);
+addEventListener('scroll',updateTour,{passive:true});
+addEventListener('pageshow',measureTour);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const canvas=document.getElementById('stage');
 let renderer;
 try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); }
-catch(e){ loadEl.textContent='WebGL недоступен в этом браузере.'; document.querySelectorAll('.state[data-h]').forEach(el=>el.textContent=''); return; }
+catch(e){ return; }
+if(typeof THREE.GLTFLoader!=='function') return;
+canvas.addEventListener('webglcontextlost',()=>{
+  sceneAvailable=false;
+  actions.forEach(button=>button.hidden=true);
+  syncView();
+});
 renderer.setClearColor(0xe9f0f1,1);
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -180,25 +251,25 @@ for(let i=0;i<7;i++){ const g=new THREE.Group(); const n=3+i%2;
 try{ window.createImageBitmap=undefined; }catch(e){} // textures load through <img>, which the page's CSP allows for data: URIs
 const loader=new THREE.GLTFLoader();
 const lin=h=>'vec3('+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return (v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)).toFixed(4);}).join(',')+')';
-const PATH=lin('#E2DDD0'), TERR=lin('#F4F3EE'), DOT=lin('#D3D8D4'), UPX={value:0.1}, UMASK={value:null}, UH={value:[]}, USNOW={value:0}, UWET={value:0}, UT={value:0}, UPTR={value:new THREE.Vector4(0,0,0,0)}, BLOSSOM=lin('#F6BFD0'), AUTUMN=lin('#F2B44E'), LILAC=lin('#C9B6F0'), FROST=lin('#A9DDE6'), SHALLOW=lin('#E6F6F7'), SAND=lin('#F3EBD9'), LAWN=lin('#D5EBC9'), LAWN2=lin('#E1F2D8');
+const PATH=lin('#D8C3A2'), TERR=lin('#F4F3EE'), DOT=lin('#B8A78E'), UPX={value:0.1}, UMASK={value:null}, UH={value:[]}, USNOW={value:0}, UWET={value:0}, UT={value:0}, UPTR={value:new THREE.Vector4(0,0,0,0)}, BLOSSOM=lin('#F6BFD0'), AUTUMN=lin('#F2B44E'), LILAC=lin('#C9B6F0'), FROST=lin('#A9DDE6'), SHALLOW=lin('#C9E9E4'), SAND=lin('#F3EBD9'), LAWN=lin('#D5EBC9'), LAWN2=lin('#E1F2D8');
 UMASK.value=new THREE.TextureLoader().load('map/paths.png'); UMASK.value.flipY=false; UMASK.value.minFilter=UMASK.value.magFilter=THREE.LinearFilter; UMASK.value.generateMipmaps=false;
 // Paths are not geometry: a top-down mask (paths joined into one network, a link and a pad for every house)
-// is drawn onto the ground as a fine pattern of pale dots.
+// is drawn as a pale gravel ribbon with finer stipple at close range.
 function patch(mat,kind,extra){
   mat.customProgramCacheKey=()=>kind; const K=kind==='forest'?'land':kind;
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uPx=UPX; sh.uniforms.uMask=UMASK; sh.uniforms.uH=UH; sh.uniforms.uSnow=USNOW; sh.uniforms.uWet=UWET; sh.uniforms.uT=UT; sh.uniforms.uPtr=UPTR; if(extra) Object.assign(sh.uniforms,extra);
     sh.vertexShader='varying vec3 vWp;varying float vUp;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.0)).xyz; vUp=normalize(mat3(modelMatrix)*objectNormal).y;');
     let f='varying vec3 vWp;uniform float uPx;\nuniform sampler2D uMask;uniform vec3 uH[9];uniform float uSnow;uniform float uWet;uniform float uT;varying float vUp;float gTerr;\nfloat dotMask(vec2 p){vec2 g=fract(p/0.2)-.5;float m=1.-smoothstep(.2-uPx*3.2,.2+uPx*3.2,length(g));return mix(m,.12,smoothstep(.02,.07,uPx));}\n'+sh.fragmentShader;
-    if(K==='land') f=f.replace('#include <map_fragment>','#include <map_fragment>\n gTerr=step(distance(diffuseColor.rgb,'+TERR+'),0.05);\n vec2 mu=(vWp.xz+vec2(125.,110.))/vec2(250.,220.); if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.&&distance(diffuseColor.rgb,'+TERR+')<0.05){ vec4 mk=texture2D(uMask,mu); float stripe=step(.5,fract((vWp.x+vWp.z)/2.6)); diffuseColor.rgb=mix(diffuseColor.rgb,mix('+LAWN+','+LAWN2+',stripe),smoothstep(.35,.6,mk.g)*(1.-uSnow)); diffuseColor.rgb=mix(diffuseColor.rgb,'+DOT+',dotMask(vWp.xz)*smoothstep(.25,.6,mk.r)); }\n if(gTerr>.5){ diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.975,1.,.955),diffuseColor.rgb,smoothstep(.8,7.,vWp.y)); diffuseColor.rgb=mix(diffuseColor.rgb,'+SAND+',smoothstep(.3,-.25,vWp.y)*.9); }');
-    if(K==='land'||kind==='water') f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.957,.955,.937),'+(K==='land'?'mix(.04+.12*smoothstep(.05,.2,uPx),.2+.42*smoothstep(.05,.2,uPx),gTerr)':'.3*smoothstep(.05,.2,uPx)')+');');
+    if(K==='land') f=f.replace('#include <map_fragment>','#include <map_fragment>\n gTerr=step(distance(diffuseColor.rgb,'+TERR+'),0.05);\n vec2 mu=(vWp.xz+vec2(125.,110.))/vec2(250.,220.); if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.&&distance(diffuseColor.rgb,'+TERR+')<0.05){ vec4 mk=texture2D(uMask,mu); float stripe=step(.5,fract((vWp.x+vWp.z)/2.6)); diffuseColor.rgb=mix(diffuseColor.rgb,mix('+LAWN+','+LAWN2+',stripe),smoothstep(.35,.6,mk.g)*(1.-uSnow)); float road=smoothstep(.12,.76,mk.r)*(1.-.75*uSnow); diffuseColor.rgb=mix(diffuseColor.rgb,mix('+PATH+','+DOT+',.4*dotMask(vWp.xz)),road*.88); }\n if(gTerr>.5){ diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.975,1.,.955),diffuseColor.rgb,smoothstep(.8,7.,vWp.y)); diffuseColor.rgb=mix(diffuseColor.rgb,'+SAND+',(1.-smoothstep(-.25,.3,vWp.y))*.9); }');
+    if(K==='land'||kind==='water') f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.957,.955,.937),'+(K==='land'?'mix(.035+.09*smoothstep(.05,.2,uPx),.09+.20*smoothstep(.05,.2,uPx),gTerr)':'.3*smoothstep(.05,.2,uPx)')+');');
     // No environment map: glass, metal and glazed surfaces get a painted-in sky reflection and one softbox highlight.
     if(kind==='obj') f=f.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','vec3 rr=reflect(-geometry.viewDir,geometry.normal); float gls=(1.-roughnessFactor)*(1.-roughnessFactor); float fr=mix(.05,1.,pow(1.-saturate(dot(geometry.normal,geometry.viewDir)),5.)); vec3 F0=mix(vec3(fr),diffuseColor.rgb,metalnessFactor); vec3 sky=mix(vec3(.62,.6,.56),vec3(1.),smoothstep(-.4,.7,rr.y)); outgoingLight+=F0*gls*(sky*(.35+.65*metalnessFactor)+1.6*smoothstep(.8,.97,dot(rr,normalize(vec3(.35,.62,.7)))));\n gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
     if(kind==='obj') f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float rim=pow(1.-abs(normal.z),3.); gl_FragColor.rgb=gl_FragColor.rgb+rim*.06;');
     if(K==='land') f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float co=0.; for(int i=0;i<9;i++){ vec2 dd=(vWp.xz-uH[i].xy)/uH[i].z; co+=exp(-dot(dd,dd)*2.2); } gl_FragColor.rgb*=1.-.085*min(co,1.)*gTerr;');
-    if(kind==='water') f=f.replace('#include <map_fragment>','#include <map_fragment>\n vec2 wu=(vWp.xz+vec2(125.,110.))/vec2(250.,220.); wu=abs(mod(wu+1.,2.)-1.); float shl=texture2D(uMask,wu).b; diffuseColor.rgb=mix(diffuseColor.rgb,'+SHALLOW+',smoothstep(.1,.95,shl)*.8); float ww=fract(shl*3.5-uT*.05); float ring=smoothstep(0.,.07,ww)*smoothstep(.2,.09,ww); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),ring*smoothstep(.3,.85,shl)*.5*(1.-uSnow));');
+    if(kind==='water') f=f.replace('#include <map_fragment>','#include <map_fragment>\n vec2 wu=(vWp.xz+vec2(125.,110.))/vec2(250.,220.); wu=abs(mod(wu+1.,2.)-1.); float shl=texture2D(uMask,wu).b; diffuseColor.rgb=mix(diffuseColor.rgb,'+SHALLOW+',smoothstep(.1,.95,shl)*.8); float ww=fract(shl*3.5-uT*.05); float ring=smoothstep(0.,.07,ww)*(1.-smoothstep(.09,.2,ww)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),ring*smoothstep(.3,.85,shl)*.5*(1.-uSnow));');
     // Weather: snow settles on whatever faces up; rain cools and darkens everything a little.
-    f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float sn=uSnow*smoothstep(.35,.8,abs(vUp))'+(kind==='water'?'*.35':'')+'; float lm=dot(gl_FragColor.rgb,vec3(.333)); gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.955,.972,1.)*clamp(lm*.9+.36,.7,1.),sn); gl_FragColor.rgb*=mix(vec3(1.),vec3(.86,.9,.95),uWet);');
+    f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float sn=uSnow*smoothstep(.35,.8,vUp)'+(kind==='water'?'*.35':'')+'; float lm=dot(gl_FragColor.rgb,vec3(.333)); gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.955,.972,1.)*clamp(lm*.9+.36,.7,1.),sn); gl_FragColor.rgb*=mix(vec3(1.),vec3(.86,.9,.95),uWet);');
     if(kind==='pine'){
       sh.vertexShader='uniform float uT;uniform vec4 uPtr;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n float wk=clamp(position.y,0.,1.); wk*=wk; vec4 cw=modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.); float ph=fract(sin(dot(cw.xz,vec2(12.9898,78.233)))*43758.5)*6.2831; float gust=.55+.45*sin(uT*.4-cw.x*.035+cw.z*.02);\n vec2 sw=vec2(sin(uT*1.7+ph),cos(uT*1.35+ph*1.3))*.04*gust; vec2 dp=cw.xz-uPtr.xy; float near=uPtr.z*exp(-dot(dp,dp)/36.);\n sw+=vec2(sin(uT*12.+ph),cos(uT*10.+ph*1.7))*.14*near; transformed.xz+=sw*wk;').replace('vWp=(modelMatrix*vec4(transformed,1.0)).xyz; vUp=normalize(mat3(modelMatrix)*objectNormal).y;','vWp=(modelMatrix*instanceMatrix*vec4(transformed,1.0)).xyz; vUp=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal).y;');
     }
@@ -518,16 +589,35 @@ function weather(dt,t){
 }
 (async()=>{
   const land=await get('land');
-  if(land){ scene.add(land); loadEl.textContent='';
-    // The valley repeats around itself, mirrored, so forest and mountains run past every edge of the screen.
-    for(let ix=-2;ix<=2;ix++) for(let iz=-2;iz<=2;iz++){ if(!ix&&!iz) continue; const c=land.clone(); c.scale.set(ix%2?-1:1,1,iz%2?-1:1); c.position.set(ix*250,0,iz*220); scene.add(c); } } else loadEl.textContent='Генплан не загрузился.';
-  for(let i=0;i<HOUSES.length;i++){ const h=HOUSES[i], st=document.querySelector('[data-h="'+i+'"]');
-    const body=await get(h.file==='MillHouse'?'mill':h.file+'_body');
-    if(!body){ st.textContent='Дом не загрузился.'; continue; }
-    h.group.add(body);
-    for(const p of h.parts){ const m=await get(p.id==='blades'?'blades':h.file+'_'+p.id); if(m){ m.position.fromArray(p.p).multiplyScalar(-1); p.pivot.add(m); } }
-    st.textContent='';
+  if(!land) return;
+  scene.add(land);
+  for(let ix=-2;ix<=2;ix++) for(let iz=-2;iz<=2;iz++){
+    if(!ix&&!iz) continue;
+    const tile=land.clone();
+    tile.scale.set(ix%2?-1:1,1,iz%2?-1:1); tile.position.set(ix*250,0,iz*220); scene.add(tile);
   }
+  landReady=true;
+  const queue=HOUSES.slice();
+  async function loadNext(){
+    while(queue.length){
+      const requested=HOUSES.find(h=>'#'+h.file.toLowerCase()===location.hash);
+      const index=queue.indexOf(HOUSES[cur-1]);
+      const h=queue.splice(index>=0?index:Math.max(0,queue.indexOf(requested)),1)[0];
+      const body=await get(h.file==='MillHouse'?'mill':h.file+'_body');
+      if(!body) continue;
+      h.group.add(body); h.bodyReady=true;
+      syncView();
+      const parts=await Promise.all(h.parts.map(async p=>{
+        const model=await get(p.id==='blades'?'blades':h.file+'_'+p.id);
+        if(model){ model.position.fromArray(p.p).multiplyScalar(-1); p.pivot.add(model); }
+        return !!model;
+      }));
+      h.actionReady=parts.every(Boolean); syncView();
+    }
+  }
+  await Promise.all([loadNext(),loadNext()]);
+  overviewReady=HOUSES.some(h=>h.bodyReady);
+  syncView();
 })();
 
 let W=0,H=0,mobile=false;
@@ -539,30 +629,29 @@ const RAY=new THREE.Raycaster(), PL=new THREE.Plane(new THREE.Vector3(0,1,0),-3)
 // Interaction: the button in a card, or a click anywhere on the scene, kicks the current house's moving parts
 // and pulls the camera in on them for a moment.
 let focus=null; const fv=new THREE.Vector3();
-function act(i){ const h=HOUSES[i]; if(!h) return; h.hop=1;
+function act(i){ const h=HOUSES[i]; if(!h || !sceneAvailable || !h.actionReady) return; h.hop=1;
   h.parts.forEach(p=>{ if(p.mode==='spin') p.vel+=14*Math.sign(p.a); else if(p.mode==='kick') p.vel+=11; else p.amp=1; });
   FX.forEach(f=>{ if(f.h===h) f.burst(6); });
-  const p=h.parts[0]; focus={until:performance.now()+(window.__focusMs||2600),h:mobile?4.2:2.6,i,p}; }
+  const p=h.parts[0]; if(reduce) return; focus={until:performance.now()+(window.__focusMs||2600),h:mobile?4.2:2.6,i,p}; }
 main.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b){ act(+b.dataset.act); return; }
   if(e.target.closest('.card')) return; if(cur>=1&&cur<=HOUSES.length) act(cur-1); });
 
 function station(k,out){
-  if(k<=0||k>HOUSES.length){ out.t.set(-8,0,6); out.h=mobile?150:92; out.shift=0; return; }
+  if(k<=0||k>HOUSES.length){
+    // The two outer homes span 168 world units along the camera's horizontal axis.
+    // Leave enough room for their markers on narrow portrait screens.
+    out.t.set(0,0,0); out.h=mobile?Math.max(100,102*H/W):92; out.shift=0; return;
+  }
   const h=HOUSES[k-1], sx=h.max[0]-h.min[0], sy=h.max[1]-h.min[1], sz=h.max[2]-h.min[2];
   out.t.set((h.min[0]+h.max[0])/2,h.min[1]+sy*0.4,(h.min[2]+h.max[2])/2);
   out.h=Math.max(sx,sz,sy*1.2)*(mobile?1.25:0.5)+1.8; out.shift=1;
 }
 const A={t:new THREE.Vector3(),h:1,shift:0}, B={t:new THREE.Vector3(),h:1,shift:0}, T=new THREE.Vector3(), ct=new THREE.Vector3();
-let ch=100, first=true, last=performance.now(), shiftS=0, px=0, py=0, cur=-1, t0=last, lastU=0;
+let ch=100, first=true, last=performance.now(), shiftS=0, px=0, py=0, t0=last, lastU=0;
 function frame(now){
-  const dt=Math.min(.5,(now-last)/1000); last=now; const k1=window.__snap?1:1-Math.exp(-dt*6), k2=1-Math.exp(-dt*3), t=(now-t0)/1000;
-  const mid=H/2; let best=0,bd=1e9,tt=0;
-  for(let i=0;i<N;i++){ const r=sections[i].getBoundingClientRect(); const d=(r.top+r.height/2-mid)/r.height; if(Math.abs(d)<bd){bd=Math.abs(d);best=i;tt=d;} }
-  let u=Math.min(N-1,Math.max(0,best-tt));
-  { u=N-1;
-    for(let j=0;j<N;j++){ const r=sections[j].getBoundingClientRect(), ph=sections[j].firstElementChild.offsetHeight||H, pin=Math.max(0,r.height-ph);
-      if(r.bottom>0){ u=j+Math.min(1,Math.max(0,(-r.top-pin)/ph)); if(r.top>0&&j>0) u=j-1+Math.min(1,Math.max(0,1-r.top/ph)); break; } }
-    u=Math.min(N-1,Math.max(0,u)); }
+  const dt=Math.min(.5,(now-last)/1000); last=now; const k1=window.__snap||reduce?1:1-Math.exp(-dt*6), k2=1-Math.exp(-dt*3), t=(now-t0)/1000;
+  if(!sceneAvailable) return;
+  const u=tour;
   const i=Math.min(N-2,Math.floor(u)), f=u-i;
   let e=Math.min(1,Math.max(0,(f-.08)/.84)); e=e*e*e*(e*(e*6-15)+10);
   station(i,A); station(i+1,B);
@@ -578,8 +667,9 @@ function frame(now){
   const asp=W/H;
   camera.left=-ch*asp; camera.right=ch*asp; camera.top=ch; camera.bottom=-ch;
   camera.position.copy(ct).addScaledVector(DIR,500); camera.lookAt(ct);
-  camera.translateX(-px*ch*0.08); camera.translateY(py*ch*0.08);
-  if(mobile) camera.setViewOffset(W,H,0,H*(0.2-0.04*shiftS),W,H); else camera.setViewOffset(W,H,-W*0.16*shiftS,H*0.04*shiftS,W,H);
+  if(!reduce){ camera.translateX(-px*ch*0.08); camera.translateY(py*ch*0.08); }
+  if(mobile) camera.setViewOffset(W,H,0,H*(0.18-0.02*shiftS),W,H);
+  else camera.setViewOffset(W,H,-W*(0.11+0.05*shiftS),H*0.04*shiftS,W,H);
   camera.updateProjectionMatrix(); UPX.value=2*ch/H;
   const ext=ch*Math.max(asp,1)*1.5+20, sc=sun.shadow.camera;
   sun.target.position.copy(ct); sun.position.copy(ct).addScaledVector(SUN,400);
@@ -604,9 +694,6 @@ function frame(now){
   for(const h of HOUSES){ fv.set((h.min[0]+h.max[0])/2,h.max[1]+1,(h.min[2]+h.max[2])/2).project(camera);
     const sx=(fv.x*.5+.5)*W, sy=(-fv.y*.5+.5)*H; h.pin.style.transform='translate('+(sx-14).toFixed(1)+'px,'+(sy-42).toFixed(1)+'px)'; h.pin.style.opacity=pv; h.pin.style.visibility=pv<.02?'hidden':'visible'; }
   if(!reduce) for(const c of clouds){ c.position.x+=c.userData.v*dt; if(c.position.x>190) c.position.x=-190; }
-  const idx=Math.round(u), on=idx>=1&&idx<=HOUSES.length;
-  if(idx!==cur){ cur=idx; countEl.textContent='Лот '+(on?String(idx).padStart(2,'0'):'00')+' / 09';
-    navLinks.forEach((a,j)=>{ if(j===idx-1) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }
   pen*=Math.exp(-dt*1.4); if(pin){ NDC.set(mx*2,-my*2); RAY.setFromCamera(NDC,camera); if(RAY.ray.intersectPlane(PL,PW)) UPTR.value.set(PW.x,PW.z,reduce?0:pen,0); }
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
