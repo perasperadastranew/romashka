@@ -126,7 +126,7 @@ body:not(.live-view) .pins{display:none}
 
 </head>
 <body>
-<img id="still" src="views/valley.webp?v=de0b128e" alt="Общий вид Ромашковой долины" fetchpriority="high">
+<img id="still" src="views/valley.webp?v=230763ed" alt="Общий вид Ромашковой долины" fetchpriority="high">
 <canvas id="stage" aria-hidden="true"></canvas>
 <canvas id="wxc" aria-hidden="true"></canvas>
 <div class="ts ts-top" aria-hidden="true"></div><div class="ts ts-bot" aria-hidden="true"></div>
@@ -156,12 +156,12 @@ body:not(.live-view) .pins{display:none}
 <script src="vendor/three-r128.js"></script>
 <script>
 (function(){
-const HOUSES=[{"file":"ForestHouse","short":"Шалаш","name":"Шалаш-студия в лесу","text":"Свободная планировка: стен нет, есть скаты. Мох на крыше входит в стоимость и растёт бесплатно.","meta":"Вид на звёзды · отделка: брёвна","btn":"Покрутить телескоп","min":[-99.87,-0.24,15.24],"max":[-87.74,7.42,30.15],"x":-93.8,"z":24.85,"y":0.0,"rot":0.4363,"parts":[{"id":"telescope","p":[-3.2,1.05,1.4],"ax":[0,1,0],"mode":"kick","a":0.5,"w":0.5}]},{"file":"PinkHouse","short":"Розовый","name":"Розовый дом с палисадником","text":"Видовое жильё в один этаж. Дым над трубой завивается сам, ромашка на двери крутится по требованию.","meta":"Двор без машин · забор по периметру","btn":"Крутануть ромашку","min":[-80.74,-0.2,-15.2],"max":[-68.01,5.6,-4.51],"x":-74.55,"z":-10.15,"y":0.0,"rot":0.3491,"parts":[{"id":"daisy","p":[0.0,1.061,1.758],"ax":[0,0,1],"mode":"spin","a":0.5,"w":0}]},{"file":"StoneHouse","short":"Каменный","name":"Каменный особняк","text":"Толстые стены и плющ вместо фасадной подсветки. Сердце на кронштейне служит единственной вывеской в посёлке.","meta":"Ручей у крыльца · шпили: 2 шт.","btn":"Качнуть сердце","min":[-47.84,-0.35,-55.25],"max":[-33.63,5.94,-46.15],"x":-39.55,"z":-50.4,"y":0.0,"rot":0.1745,"parts":[{"id":"heart","p":[1.908,3.48,-0.067],"ax":[1,0,0],"mode":"swing","a":0.22,"w":1.8}]},{"file":"TreeHouse","short":"На клёне","name":"Пентхаус на клёне","text":"Самый высокий этаж в долине. Лифта нет, зато есть лестница вверх и горка вниз.","meta":"Потолки до кроны · круговая терраса","btn":"Развернуть флаг","min":[43.35,-2.81,-76.02],"max":[52.46,8.08,-66.88],"x":47.95,"z":-71.4,"y":0.0,"rot":0.55,"parts":[{"id":"flag","p":[0.1,7.2,-0.0],"ax":[0,1,0],"mode":"kick","a":0.45,"w":0.9}]},{"file":"MillHouse","short":"Мельница","name":"Лофт в мельнице","text":"Бывшее производственное здание. Лопасти работают как вентиляция и как достопримечательность.","meta":"Центр долины · дощатый настил","btn":"Раскрутить лопасти","min":[1.04,-0.04,0.57],"max":[5.19,5.78,3.9],"x":2.45,"z":2.1,"y":0.0,"rot":-0.3491,"parts":[{"id":"blades","p":[0,3.78,0.6],"ax":[0,0,1],"mode":"spin","a":0.9,"w":0}]},{"file":"DomeHouse","short":"Купол","name":"Дом-купол с огородом","text":"Ни одного угла: пыли негде прятаться. Морковь на грядке включена в договор.","meta":"Яблоня, груша, апельсин · мост через ручей","btn":"Проверить морковь","min":[25.22,-1.4,17.19],"max":[33.89,3.85,25.7],"x":30.45,"z":21.35,"y":0.0,"rot":-0.1745,"parts":[{"id":"carrots","p":[-3.8,0.06,0.9],"ax":[0,1,0],"mode":"bob","a":0.1,"w":2.2}]},{"file":"JunkHouse","short":"Батисфера","name":"Батисфера на сваях","text":"Жильё для тех, кто всё чинит сам. Вентиль крутится, часы идут, остальное в процессе.","meta":"Первая линия · состояние творческое","btn":"Крутить вентиль","min":[72.18,-0.05,44.4],"max":[78.09,5.65,48.46],"x":74.2,"z":45.85,"y":0.1,"rot":-0.6109,"parts":[{"id":"valve","p":[0.0,2.599,1.497],"ax":[0,0,1],"mode":"spin","a":0.7,"w":0},{"id":"hand","p":[0.0,3.89,1.061],"ax":[0,0,1],"mode":"spin","a":-1.6,"w":0}]},{"file":"LogHouse","short":"Сруб","name":"Сруб под соломой","text":"Экологичнее некуда: брёвна, солома и тыква под коньком. Сарай и вилы идут бонусом.","meta":"Участок с забором · две яблони","btn":"Качнуть тыкву","min":[-34.94,-0.25,66.81],"max":[-19.92,5.54,77.18],"x":-27.3,"z":73.85,"y":0.0,"rot":0.0873,"parts":[{"id":"pumpkin","p":[0.5,4.051,2.2],"ax":[0,0,1],"mode":"swing","a":0.16,"w":1.6}]},{"file":"BlueHouse","short":"С колоннами","name":"Особняк с колоннами","text":"Классика: портик, балюстрада, венок над входом. Для тех, кому важны статус и скамейка у пруда.","meta":"Пруд с отмелью · фонарь у дорожки","btn":"Крутануть венок","min":[-49.4,-0.36,31.92],"max":[-32.58,7.34,44.1],"x":-41.3,"z":40.6,"y":0.0,"rot":0.0,"parts":[{"id":"wreath","p":[0.0,3.9,0.87],"ax":[0,0,1],"mode":"spin","a":0.4,"w":0}]}];
+const HOUSES=[{"file":"ForestHouse","short":"Шалаш","name":"Шалаш-студия в лесу","text":"Свободная планировка: стен нет, есть скаты. Мох на крыше входит в стоимость и растёт бесплатно.","meta":"Вид на звёзды · отделка: брёвна","btn":"Покрутить телескоп","min":[-99.87,-0.24,15.24],"max":[-87.74,7.42,30.15],"x":-93.8,"z":24.85,"y":0.0,"rot":0.4363,"parts":[{"id":"telescope","p":[-3.2,1.05,1.4],"ax":[0,1,0],"mode":"kick","a":0.5,"w":0.5}]},{"file":"PinkHouse","short":"Розовый","name":"Розовый дом с палисадником","text":"Видовое жильё в один этаж. Дым над трубой завивается сам, ромашка на двери крутится по требованию.","meta":"Двор без машин · забор по периметру","btn":"Крутануть ромашку","min":[-80.74,-0.2,-15.2],"max":[-68.01,5.6,-4.51],"x":-74.55,"z":-10.15,"y":0.0,"rot":0.3491,"parts":[{"id":"daisy","p":[0.0,1.061,1.758],"ax":[0,0,1],"mode":"spin","a":0.5,"w":0}]},{"file":"StoneHouse","short":"Каменный","name":"Каменный особняк","text":"Толстые стены и плющ вместо фасадной подсветки. Сердце на кронштейне служит единственной вывеской в посёлке.","meta":"Ручей у крыльца · шпили: 2 шт.","btn":"Качнуть сердце","min":[-47.84,-0.35,-55.25],"max":[-33.63,5.94,-46.15],"x":-39.55,"z":-50.4,"y":0.0,"rot":0.1745,"parts":[{"id":"heart","p":[1.908,3.48,-0.067],"ax":[1,0,0],"mode":"swing","a":0.22,"w":1.8}]},{"file":"TreeHouse","short":"На клёне","name":"Пентхаус на клёне","text":"Самый высокий этаж в долине. Лифта нет, зато есть лестница вверх и горка вниз.","meta":"Потолки до кроны · круговая терраса","btn":"Развернуть флаг","min":[43.35,-2.81,-76.02],"max":[52.46,8.08,-66.88],"x":47.95,"z":-71.4,"y":0.0,"rot":0.55,"parts":[{"id":"flag","p":[0.1,7.2,-0.0],"ax":[0,1,0],"mode":"kick","a":0.45,"w":0.9}]},{"file":"MillHouse","short":"Мельница","name":"Лофт в мельнице","text":"Бывшее производственное здание. Лопасти работают как вентиляция и как достопримечательность.","meta":"Центр долины · дощатый настил","btn":"Раскрутить лопасти","min":[1.04,-0.04,0.57],"max":[5.19,5.78,3.9],"x":2.45,"z":2.1,"y":0.0,"rot":-0.3491,"parts":[{"id":"blades","p":[0,3.78,0.6],"ax":[0,0,1],"mode":"spin","a":0.9,"w":0}]},{"file":"DomeHouse","short":"Купол","name":"Дом-купол у ручья","text":"С крыльца по каменному мостику можно сразу выйти на прогулку. У яблони Ёжик выставил на солнце коллекцию кактусов.","meta":"Яблоня, груша, апельсин · мост через ручей","btn":"Рассмотреть кактусы","min":[25.22,-1.4,17.19],"max":[33.89,3.85,25.7],"x":30.45,"z":21.35,"y":0.0,"rot":-0.1745,"parts":[{"id":"cacti","p":[-3.75,0.58,0.92],"ax":[0,1,0],"mode":"inspect","a":0,"w":0}]},{"file":"JunkHouse","short":"Батисфера","name":"Батисфера на сваях","text":"Жильё для тех, кто всё чинит сам. Вентиль крутится, часы идут, остальное в процессе.","meta":"Первая линия · состояние творческое","btn":"Крутить вентиль","min":[72.18,-0.05,44.4],"max":[78.09,5.65,48.46],"x":74.2,"z":45.85,"y":0.1,"rot":-0.6109,"parts":[{"id":"valve","p":[0.0,2.599,1.497],"ax":[0,0,1],"mode":"spin","a":0.7,"w":0},{"id":"hand","p":[0.0,3.89,1.061],"ax":[0,0,1],"mode":"spin","a":-1.6,"w":0}]},{"file":"LogHouse","short":"Сруб","name":"Сруб под соломой","text":"Экологичнее некуда: брёвна, солома и тыква под коньком. Сарай и вилы идут бонусом.","meta":"Участок с забором · две яблони","btn":"Качнуть тыкву","min":[-34.94,-0.25,66.81],"max":[-19.92,5.54,77.18],"x":-27.3,"z":73.85,"y":0.0,"rot":0.0873,"parts":[{"id":"pumpkin","p":[0.5,4.565,2.49],"ax":[0,0,1],"mode":"swing","a":0.16,"w":1.6}]},{"file":"BlueHouse","short":"С колоннами","name":"Особняк с колоннами","text":"Классика: портик, балюстрада, венок над входом. Для тех, кому важны статус и скамейка у пруда.","meta":"Пруд с отмелью · фонарь у дорожки","btn":"Крутануть венок","min":[-49.4,-0.36,31.92],"max":[-32.58,7.34,44.1],"x":-41.3,"z":40.6,"y":0.0,"rot":0.0,"parts":[{"id":"wreath","p":[0.0,3.9,0.87],"ax":[0,0,1],"mode":"spin","a":0.4,"w":0}]}];
 const main=document.getElementById('main'), navList=document.getElementById('navList');
 HOUSES.forEach((h,i)=>{
   const s=document.createElement('section'); s.dataset.st=i+1; s.id=h.file.toLowerCase();
   s.innerHTML='<div class="card"><div class="num">Лот '+String(i+1).padStart(2,'0')+' / 09</div><h2>'+h.name+'</h2><p>'+h.text+'</p>'+
-    '<div class="meta">'+h.meta+'</div><button class="btn" type="button" id="act-'+h.file.toLowerCase()+'" data-act="'+i+'" hidden>'+h.btn+' ↻</button></div>';
+    '<div class="meta">'+h.meta+'</div><button class="btn" type="button" id="act-'+h.file.toLowerCase()+'" data-act="'+i+'" hidden>'+h.btn+(h.parts[0].mode==='inspect'?'':' ↻')+'</button></div>';
   main.appendChild(s);
   const pin=document.createElement('a'); pin.className='pin'; pin.href='#'+s.id; pin.setAttribute('aria-label','Лот '+(i+1)+'. '+h.name); pin.innerHTML='<b>'+(i+1)+'</b><span>'+h.short+'</span>'; document.getElementById('pins').appendChild(pin); h.pin=pin;
   const li=document.createElement('li'); li.innerHTML='<a href="#'+s.id+'">'+h.short+'</a>'; navList.appendChild(li);
@@ -207,7 +207,7 @@ function updateTour(){
   cur=next;
   const house=HOUSES[cur-1], active=house?cur:(cur===0?0:-1);
   countEl.textContent=house?'Лот '+String(cur).padStart(2,'0')+' / 09':cur===0?'Генплан':'Все лоты';
-  still.src='views/'+(house?house.file.toLowerCase():'valley')+'.webp?v=de0b128e';
+  still.src='views/'+(house?house.file.toLowerCase():'valley')+'.webp?v=230763ed';
   still.alt=house?house.name:'Общий вид Ромашковой долины';
   navLinks.forEach((link,i)=>{
     if(i===active) link.setAttribute('aria-current','true');
@@ -259,7 +259,7 @@ try{ window.createImageBitmap=undefined; }catch(e){} // textures load through <i
 const loader=new THREE.GLTFLoader();
 const lin=h=>'vec3('+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return (v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)).toFixed(4);}).join(',')+')';
 const PATH=lin('#D8C3A2'), TERR=lin('#F4F3EE'), DOT=lin('#B8A78E'), UPX={value:0.1}, UMASK={value:null}, UH={value:[]}, USNOW={value:0}, UWET={value:0}, UT={value:0}, UPTR={value:new THREE.Vector4(0,0,0,0)}, BLOSSOM=lin('#F6BFD0'), AUTUMN=lin('#F2B44E'), LILAC=lin('#C9B6F0'), FROST=lin('#A9DDE6'), SHALLOW=lin('#C9E9E4'), SAND=lin('#F3EBD9'), LAWN=lin('#A4CB7C'), LAWN2=lin('#C0DC8F');
-UMASK.value=new THREE.TextureLoader().load('map/paths.png?v=aa1fa16b'); UMASK.value.flipY=false; UMASK.value.minFilter=UMASK.value.magFilter=THREE.LinearFilter; UMASK.value.generateMipmaps=false;
+UMASK.value=new THREE.TextureLoader().load('map/paths.png?v=be6bd816'); UMASK.value.flipY=false; UMASK.value.minFilter=UMASK.value.magFilter=THREE.LinearFilter; UMASK.value.generateMipmaps=false;
 // Paths are not geometry: a top-down mask (paths joined into one network, a link and a pad for every house)
 // is drawn as a pale gravel ribbon with finer stipple at close range.
 function patch(mat,kind,extra){
@@ -303,7 +303,7 @@ function patch(mat,kind,extra){
   };
   mat.needsUpdate=true;
 }
-function prep(root,kind,file){ const sk=file&&file.replace('_body',''); if(sk&&STRIP[sk]) strip(root,STRIP[sk]); const later=[]; root.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; let m=o.material; const isF=kind==='land'&&/forest/i.test(o.name); if(isF){ m=o.material=m.clone(); grove(o.geometry); if(o.geometry.userData.round) later.push(o); } if(kind==='land'){ m.metalness=0; m.roughness=1; m.metalnessMap=m.roughnessMap=null; } else if(file!=='blades') m.metalness=0.62; m.side=THREE.DoubleSide; patch(m,isF?'forest':(kind||'obj')); for(const t of [m.map,m.roughnessMap,m.metalnessMap]) if(t){ t.minFilter=t.magFilter=THREE.NearestFilter; t.generateMipmaps=false; } } }); later.forEach(o=>o.add(spruces(o.geometry.userData.round))); }
+function prep(root,kind,file){ const sk=file&&file.replace('_body',''); if(sk&&STRIP[sk]) strip(root,STRIP[sk]); const later=[]; root.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; let m=o.material; const isF=kind==='land'&&/forest/i.test(o.name); if(isF){ m=o.material=m.clone(); grove(o.geometry); if(o.geometry.userData.round) later.push(o); } if(kind==='land'){ m.metalness=0; m.roughness=1; m.metalnessMap=m.roughnessMap=null; } else if(file!=='blades' && m.name!=='Painted matte') m.metalness=0.62; m.side=THREE.DoubleSide; patch(m,isF?'forest':(kind||'obj')); for(const t of [m.map,m.roughnessMap,m.metalnessMap]) if(t){ t.minFilter=t.magFilter=THREE.NearestFilter; t.generateMipmaps=false; } } }); later.forEach(o=>o.add(spruces(o.geometry.userData.round))); }
 // A low-poly spruce: a short trunk under four stacked seven-sided cones, darker below and lighter towards the tip.
 function spruceGeo(){ const parts=[], col=(g,f)=>{ g=g.toNonIndexed(); const p=g.attributes.position, c=new Float32Array(p.count*3); for(let i=0;i<p.count;i++){ const v=f(p.getY(i)); c[i*3]=v.r; c[i*3+1]=v.g; c[i*3+2]=v.b; } g.setAttribute('color',new THREE.BufferAttribute(c,3)); parts.push(g); };
   const trunk=new THREE.CylinderGeometry(.045,.07,.26,6); trunk.translate(0,.13,0); col(trunk,()=>new THREE.Color(0x8a6f5a));
@@ -351,7 +351,7 @@ function strip(root,list){ root.updateMatrixWorld(true); const v=new THREE.Vecto
     for(let j=0;j<3;j++){ const q=v.getComponent(j); if(q<c.a[j]) c.a[j]=q; if(q>c.b[j]) c.b[j]=q; } }
   const kill=new Set(); C.forEach((c,r)=>{ const m=[0,1,2].map(j=>(c.a[j]+c.b[j])/2); if(list.some(e=>e[0]===c.n&&Math.abs(e[1]-m[0])<.02&&Math.abs(e[2]-m[1])<.02&&Math.abs(e[3]-m[2])<.02)) kill.add(r); });
   if(!kill.size) return; const keep=[]; for(let t=0;t<ix.length;t+=3) if(!kill.has(f(w[ix[t]]))) keep.push(ix[t],ix[t+1],ix[t+2]); g.setIndex(keep); }); }
-const modelRevision={land:'42b624c1',blades:'abdcf204',PinkHouse_body:'d80d23a6'};
+const modelRevision={land:'42b624c1',blades:'abdcf204',PinkHouse_body:'d80d23a6',ForestHouse_body:'5395f80d',LogHouse_body:'3b80cec1',LogHouse_pumpkin:'3bea49e7',DomeHouse_body:'4b442757',DomeHouse_cacti:'5f5c62ec'};
 function get(file){ const url='map/'+file+'.json'+(modelRevision[file]?'?v='+modelRevision[file]:'');
   return new Promise(res=>loader.load(url,gl=>{ prep(gl.scene,file==='land'?'land':'obj',file); res(gl.scene); },undefined,()=>res(null))); }
 // Each house: a group at its spot on the map; a body, and moving parts that turn around their own pivot.
@@ -418,11 +418,6 @@ function orbiters(h,c,list,o){ let boost=0; const nx=new V3();
     at(f.ph,m.position); if(o.face){ at(f.ph+Math.sign(f.sp)*.08,nx); h.group.localToWorld(nx); m.lookAt(nx); m.rotateZ(-Math.sign(f.sp)*.4); }
     else { m.rotation.x+=dt*f.spin*(1+boost*3); m.rotation.y+=dt*f.spin*.7*(1+boost*3); } } }}); }
 function tgPlanes(h,c,n){ const mat=std(0xeef6ff,{side:THREE.DoubleSide,flatShading:true}); const list=[]; for(let i=0;i<n;i++){ const m=new THREE.Mesh(tgGeo,mat); m.castShadow=true; m.scale.setScalar(1.6); list.push(m); } orbiters(h,c,list,{r:3.4,speed:.55,y0:1.2,dy:2.6,bob:.45,face:true}); }
-// Candy wrappers: a sweet with two twisted ends, tumbling around the house.
-function wrappers(h,c,n){ const cols=[0xf6a9bf,0xffd166,0x8fd8b8,0x9cc3f5,0xe4502f], list=[];
-  const bow=new THREE.BufferGeometry(); bow.setAttribute('position',new THREE.Float32BufferAttribute([.09,0,0,.24,.09,0,.24,-.09,0, -.09,0,0,-.24,-.09,0,-.24,.09,0],3)); bow.computeVertexNormals();
-  for(let i=0;i<n;i++){ const g=new THREE.Group(), col=cols[i%cols.length]; const body=new THREE.Mesh(new THREE.SphereGeometry(.1,12,8),std(col,{roughness:.35})); body.scale.set(1.3,.85,.85); const ends=new THREE.Mesh(bow,std(col,{side:THREE.DoubleSide,roughness:.4})); body.castShadow=ends.castShadow=true; g.add(body,ends); g.scale.setScalar(1.5); list.push(g); }
-  orbiters(h,c,list,{r:3.6,speed:.45,y0:.8,dy:3.2,bob:.6,spin:5}); }
 // Nuts: hexagonal rings of steel drifting around the workshop.
 function nuts(h,c,n){ const geo=new THREE.TorusGeometry(.11,.055,6,6), mat=std(0xb8c0c8,{metalness:.6,roughness:.35}), list=[]; for(let i=0;i<n;i++){ const m=new THREE.Mesh(geo,mat); m.castShadow=true; m.scale.setScalar(1.3+R()*.6); list.push(m); } orbiters(h,c,list,{r:3.2,speed:.5,y0:1,dy:3.6,bob:.5,spin:4}); }
 // Bees with stripes, buzzing in a loose cloud.
@@ -444,7 +439,7 @@ nuts(HX.JunkHouse,[0.5,1.6,0],9);
 sprouts(HX.LogHouse,[[-2.4,0.02,3.3],[-1.6,0.02,3.4],[-0.8,0.02,3.3],[0.8,0.02,3.4],[1.6,0.02,3.3],[2.4,0.02,3.4]]);
 bees(HX.LogHouse,[5.8,1.6,-1.5],5,1.4);
 bees(HX.LogHouse,[0,2.6,0.5],7,3.4);
-wrappers(HX.DomeHouse,[0,1.2,0],8);
+
 papers(HX.StoneHouse,[1.0,3.6,1.0]);
 tgPlanes(HX.StoneHouse,[0,2.6,0],5);
 
@@ -536,14 +531,14 @@ const XB={"bush":[[-89.97,0.0,19.61,1.08],[-89.61,0.0,21.1,1.08],[-97.18,0.0,29.
   const frame=f=>{ const h=HOUSES.find(o=>o.file===f), g=new THREE.Group(); if(!h) return g; g.position.set(h.x,h.y,h.z); g.rotation.y=h.rot; scene.add(g); return g; };
   const put=(g,geo,mat,x,y,z,ry,rx,rz)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.rotation.set(rx||0,ry||0,rz||0); m.castShadow=true; m.receiveShadow=true; g.add(m); return m; };
   // Hedgehog: a brook runs under the stone bridge and curls away on both sides, with sandy banks and pebbles.
-  { const g=frame('DomeHouse'), pts=[]; for(let i=0;i<=60;i++){ const x=-9+i*19/60, z=x<2.6?2.1+.042*(x-2.6)*(x-2.6):2.1-.03*(x-2.6)*(x-2.6)+.25*Math.sin((x-2.6)*.9); pts.push(new THREE.Vector2(x,z)); }
+  { const g=frame('DomeHouse'), pts=[]; for(let i=0;i<=60;i++){ const x=-9+i*19/60, z=2.38-.18*(x-1.37)+.032*Math.pow(Math.min(0,x-1.37),2)+.16*Math.sin((x-1.37)*.65); pts.push(new THREE.Vector2(x,z)); }
     const ribbon=(wd,y,col,op)=>{ const pos=[], cl=[], c=new THREE.Color(); for(let i=0;i<pts.length;i++){ const p=pts[i], q=pts[Math.min(i+1,pts.length-1)], o=pts[Math.max(i-1,0)], dx=q.x-o.x, dz=q.y-o.y, L=Math.hypot(dx,dz)||1, t=i/(pts.length-1), w=wd*Math.min(1,t/.18,(1-t)/.18)*(1+.12*Math.sin(i*1.7));
         pos.push(p.x-dz/L*w,y,p.y+dx/L*w, p.x+dz/L*w,y,p.y-dx/L*w); c.set(col); cl.push(c.r,c.g,c.b,c.r,c.g,c.b); }
       const idx=[]; for(let i=0;i<pts.length-1;i++){ const a=i*2; idx.push(a,a+2,a+1,a+1,a+2,a+3); }
       const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setAttribute('color',new THREE.Float32BufferAttribute(cl,3)); geo.setIndex(idx); geo.computeVertexNormals();
       const m=new THREE.Mesh(geo,lp(0xffffff,Object.assign({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-op,polygonOffsetUnits:-op*4},col===0x8fd0e6?{roughness:.25,flatShading:false}:{}))); m.receiveShadow=true; g.add(m); return m; };
-    ribbon(.95,.03,0xe2d6b6,2); ribbon(.6,.05,0x8fd0e6,4); ribbon(.22,.055,0xc4e9f3,6);
-    const peb=[]; pts.forEach((p,i)=>{ if(i%2||i<8||i>52) return; for(const sd of [-1,1]){ const q=pts[i+1], dx=q.x-p.x, dz=q.y-p.y, L=Math.hypot(dx,dz); peb.push([p.x+sd*dz/L*.72+(rnd(i,sd)-.5)*.2,p.y-sd*dx/L*.72,i*3+sd]); } });
+    ribbon(.70,.03,0xd0c4a4,2); ribbon(.54,.05,0x83c3ce,4);
+    const peb=[]; pts.forEach((p,i)=>{ if(i%3||i<8||i>52||Math.abs(p.x-1.37)<1.05) return; for(const sd of [-1,1]){ const q=pts[i+1], dx=q.x-p.x, dz=q.y-p.y, L=Math.hypot(dx,dz); peb.push([p.x+sd*dz/L*.72+(rnd(i,sd)-.5)*.2,p.y-sd*dx/L*.72,i*3+sd]); } });
     peb.forEach(([x,z,s])=>{ const m=put(g,new THREE.IcosahedronGeometry(.08+rnd(s,2)*.07,0),lp([0xcfccc4,0xb9b7b0,0xe3dfd6][Math.abs(s)%3]),x,.05,z,rnd(s,4)*3); m.scale.y=.6; }); }
   // Kopatych: two small ribbed pumpkins and a vine on a dug bed instead of two big orange balls.
   { const g=frame('LogHouse'), bed=put(g,new THREE.BoxGeometry(2.1,.1,.9),lp(0x8d6b52),4.35,.05,2.55,-Math.atan2(.7,1.3));
@@ -669,24 +664,29 @@ function act(i){ const h=HOUSES[i]; if(!h || !sceneAvailable || !h.actionReady) 
     rotor.drive=3.3;
     return;
   }
-  h.hop=1;
-  h.parts.forEach(p=>{ if(p.mode==='spin') p.vel+=14*Math.sign(p.a); else if(p.mode==='kick') p.vel+=11; else p.amp=1; });
-  FX.forEach(f=>{ if(f.h===h) f.burst(6); });
-  const p=h.parts[0]; if(reduce) return; focus={until:performance.now()+(window.__focusMs||2600),i,p}; }
+  const p=h.parts[0];
+  if(p.mode!=='inspect'){
+    h.hop=1;
+    h.parts.forEach(part=>{ if(part.mode==='spin') part.vel+=14*Math.sign(part.a); else if(part.mode==='kick') part.vel+=11; else part.amp=1; });
+    FX.forEach(f=>{ if(f.h===h) f.burst(6); });
+    if(reduce) return;
+  }
+  focus={until:performance.now()+(window.__focusMs||2600),i,p};
+}
 main.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b){ act(+b.dataset.act); return; }
   if(e.target.closest('.card')) return; if(cur>=1&&cur<=HOUSES.length) act(cur-1); });
 
 // Each lens frames the architecture, independently of the size of the garden.
 // Widths, heights and target heights are in the same units as the exported models.
 const houseShots={
-  ForestHouse:{angle:-14,pitch:23,width:9.6,height:6.6,eye:2.2,detail:3.4},
+  ForestHouse:{angle:-6,pitch:25,width:8.5,height:5.7,eye:1.85,detail:2.7},
   PinkHouse:  {angle:18,pitch:23,width:9.4,height:6.6,eye:2.3,detail:3.0},
   StoneHouse: {angle:32,pitch:22,width:10.0,height:7.3,eye:2.7,detail:3.4},
   TreeHouse:  {angle:-39,pitch:25,width:10.2,height:9.0,eye:3.5,detail:2.9},
   MillHouse:  {angle:14,pitch:19,width:6.8,height:6.6,eye:2.6,detail:4.1},
-  DomeHouse:  {angle:-12,pitch:26,width:10.0,height:6.0,eye:1.7,detail:3.8},
+  DomeHouse:  {angle:-20,pitch:19,width:9.2,height:5.8,eye:1.45,detail:2.75},
   JunkHouse:  {angle:18,pitch:21,width:7.5,height:6.8,eye:2.6,detail:3.2},
-  LogHouse:   {angle:22,pitch:23,width:10.5,height:7.0,eye:2.2,detail:3.0},
+  LogHouse:   {angle:22,pitch:24,width:10.5,height:7.0,eye:2.25,detail:3.0},
   BlueHouse:  {angle:18,pitch:25,width:10.5,height:8.2,eye:1.5,detail:3.1}
 };
 function measureShots(){
@@ -783,7 +783,7 @@ function frame(now){
       else if(p.mode==='spin'){ p.ang+=(p.a*idle+p.vel)*dt; p.pivot.setRotationFromAxisAngle(p.axis,p.ang); }
       else if(p.mode==='kick'){ p.ang+=p.vel*dt; p.pivot.setRotationFromAxisAngle(p.axis,p.ang+Math.sin(t*p.w)*p.a*idle); }
       else if(p.mode==='swing'){ p.pivot.setRotationFromAxisAngle(p.axis,Math.sin(t*p.w*(1+p.amp*.6))*p.a*(idle+p.amp*3.2)); }
-      else { p.pivot.position.y=p.p[1]+Math.max(0,Math.sin(t*p.w*(1+p.amp)))*p.a*(idle+p.amp*4); }
+      else if(p.mode==='bob'){ p.pivot.position.y=p.p[1]+Math.max(0,Math.sin(t*p.w*(1+p.amp)))*p.a*(idle+p.amp*4); }
     }
   }
   UT.value=reduce?0:t;
