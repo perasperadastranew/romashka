@@ -30,7 +30,6 @@
   --gutter:clamp(16px,3.2vw,44px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;overflow-x:hidden}
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 .bar{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;
@@ -78,7 +77,6 @@ section{display:block;min-height:0;height:190vh;height:190svh;padding:0}
  .card p{font-size:15px;line-height:1.5}
 }
 @media (max-width:480px){ #count{display:none} }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .card h1{font-family:var(--display);font-weight:500;letter-spacing:-.015em;line-height:1.1}
 .brand{display:inline-flex;align-items:center;gap:7px}
@@ -126,7 +124,7 @@ body:not(.live-view) .pins{display:none}
 
 </head>
 <body>
-<img id="still" src="views/valley.webp?v=c80e08d9" alt="Общий вид Ромашковой долины" fetchpriority="high">
+<img id="still" src="views/valley.webp?v=5a40fef0" alt="Общий вид Ромашковой долины" fetchpriority="high">
 <canvas id="stage" aria-hidden="true"></canvas>
 <canvas id="wxc" aria-hidden="true"></canvas>
 <div class="ts ts-top" aria-hidden="true"></div><div class="ts ts-bot" aria-hidden="true"></div>
@@ -176,6 +174,14 @@ const countEl=document.getElementById('count'), still=document.getElementById('s
 const actions=[...main.querySelectorAll('[data-act]')];
 let tour=0, cur=-1, landReady=false, overviewReady=false, sceneAvailable=true;
 let bounds=[],scrollSection=0,sectionFraction=0;
+let cutToSection=true;
+// Native fragment links position the document. Cut the camera on that same frame.
+document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+  const link=event.target.closest('a[href^="#"]');
+  if(link && sections.includes(document.getElementById(link.hash.slice(1)))) cutToSection=true;
+});
+addEventListener('hashchange',()=>{cutToSection=true;});
 function measureTour(keepPosition=false){
   const previousSection=scrollSection,previousFraction=sectionFraction;
   const scroll=window.scrollY;
@@ -207,7 +213,7 @@ function updateTour(){
   cur=next;
   const house=HOUSES[cur-1], active=house?cur:(cur===0?0:-1);
   countEl.textContent=house?'Лот '+String(cur).padStart(2,'0')+' / 09':cur===0?'Генплан':'Все лоты';
-  still.src='views/'+(house?house.file.toLowerCase():'valley')+'.webp?v=c80e08d9';
+  still.src='views/'+(house?house.file.toLowerCase():'valley')+'.webp?v=5a40fef0';
   still.alt=house?house.name:'Общий вид Ромашковой долины';
   navLinks.forEach((link,i)=>{
     if(i===active) link.setAttribute('aria-current','true');
@@ -222,7 +228,7 @@ function updateTour(){
 measureTour();
 addEventListener('resize',()=>measureTour(true));
 addEventListener('scroll',updateTour,{passive:true});
-addEventListener('pageshow',()=>measureTour());
+addEventListener('pageshow',()=>{cutToSection=true;measureTour();});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const canvas=document.getElementById('stage');
@@ -359,7 +365,7 @@ function strip(root,list){ root.updateMatrixWorld(true); const v=new THREE.Vecto
     for(let j=0;j<3;j++){ const q=v.getComponent(j); if(q<c.a[j]) c.a[j]=q; if(q>c.b[j]) c.b[j]=q; } }
   const kill=new Set(); C.forEach((c,r)=>{ const m=[0,1,2].map(j=>(c.a[j]+c.b[j])/2); if(list.some(e=>e[0]===c.n&&Math.abs(e[1]-m[0])<.02&&Math.abs(e[2]-m[1])<.02&&Math.abs(e[3]-m[2])<.02)) kill.add(r); });
   if(!kill.size) return; const keep=[]; for(let t=0;t<ix.length;t+=3) if(!kill.has(f(w[ix[t]]))) keep.push(ix[t],ix[t+1],ix[t+2]); g.setIndex(keep); }); }
-const modelRevision={StoneHouse_body:'1b83f418',StoneHouse_heart:'29f1d8f9',land:'42b624c1',blades:'abdcf204',PinkHouse_body:'d80d23a6',ForestHouse_body:'5395f80d',LogHouse_body:'3b80cec1',LogHouse_pumpkin:'3bea49e7',DomeHouse_body:'4b442757',DomeHouse_cacti:'5f5c62ec'};
+const modelRevision={JunkHouse_body:'0e6ca8cb',TreeHouse_body:'0c06a53e',StoneHouse_body:'1b83f418',StoneHouse_heart:'29f1d8f9',land:'42b624c1',blades:'abdcf204',PinkHouse_body:'d250e629',ForestHouse_body:'5395f80d',LogHouse_body:'3b80cec1',LogHouse_pumpkin:'3bea49e7',DomeHouse_body:'4b442757',DomeHouse_cacti:'5f5c62ec'};
 function get(file){ const url='map/'+file+'.json'+(modelRevision[file]?'?v='+modelRevision[file]:'');
   return new Promise(res=>loader.load(url,gl=>{ prep(gl.scene,file==='land'?'land':'obj',file); res(gl.scene); },undefined,()=>res(null))); }
 // Each house: a group at its spot on the map; a body, and moving parts that turn around their own pivot.
@@ -422,8 +428,6 @@ function orbiters(h,c,list,o){ let boost=0; const nx=new V3();
     const at=(a,out)=>out.set(c[0]+Math.cos(a)*f.r,c[1]+f.y+Math.sin(a*2+f.ph)*o.bob,c[2]+Math.sin(a)*f.r*.85);
     at(f.ph,m.position); if(o.face){ at(f.ph+Math.sign(f.sp)*.08,nx); h.group.localToWorld(nx); m.lookAt(nx); m.rotateZ(-Math.sign(f.sp)*.4); }
     else { m.rotation.x+=dt*f.spin*(1+boost*3); m.rotation.y+=dt*f.spin*.7*(1+boost*3); } } }}); }
-// Nuts: hexagonal rings of steel drifting around the workshop.
-function nuts(h,c,n){ const geo=new THREE.TorusGeometry(.11,.055,6,6), mat=std(0xb8c0c8,{metalness:.6,roughness:.35}), list=[]; for(let i=0;i<n;i++){ const m=new THREE.Mesh(geo,mat); m.castShadow=true; m.scale.setScalar(1.3+R()*.6); list.push(m); } orbiters(h,c,list,{r:3.2,speed:.5,y0:1,dy:3.6,bob:.5,spin:4}); }
 // Bees with stripes, buzzing in a loose cloud.
 function bees(h,c,n,r){ const list=[]; const bodyGeo=new THREE.SphereGeometry(.07,12,8), ring=new THREE.TorusGeometry(.066,.014,6,14), wing=new THREE.PlaneGeometry(.11,.07);
   for(let i=0;i<n;i++){ const g=new THREE.Group(); const b=new THREE.Mesh(bodyGeo,std(0xffc94a,{roughness:.5})); b.scale.set(1,1,1.6); g.add(b);
@@ -434,12 +438,11 @@ function bees(h,c,n,r){ const list=[]; const bodyGeo=new THREE.SphereGeometry(.0
 const HX={}; HOUSES.forEach(h=>HX[h.file]=h);
 puffs(HX.PinkHouse,[1.1,5.05,-0.1],0.8);
 flyers(HX.PinkHouse,[0,1.0,2.6],{n:3,colors:[0xf7b6c8,0xffd98a,0xb7c6f5],w:.2,d:.26,r:2.0,speed:.7,bob:.35,loop:1.6,flap:16,flapBase:.2,flapAmp:1.1});
-puffs(HX.TreeHouse,[0,5.1,1.1],1.3);
+puffs(HX.TreeHouse,[-.55,5.14,-.30],.65);
 floaters(HX.ForestHouse,[-3.6,1.6,1.5],[starTex],{rate:1.1,life:3.2,v:[-.35,.75,.05],size:.42,spread:.3,twinkle:true});
 floaters(HX.BlueHouse,[0,3.1,1.3],NOTES,{rate:.9,life:3.6,v:[.1,.8,.25],size:.6,spread:1.2});
 sparks(HX.JunkHouse,[-1.9,2.95,0]);
 puffs(HX.JunkHouse,[-0.6,5.25,-0.3],0.6);
-nuts(HX.JunkHouse,[0.5,1.6,0],9);
 sprouts(HX.LogHouse,[[-2.4,0.02,3.3],[-1.6,0.02,3.4],[-0.8,0.02,3.3],[0.8,0.02,3.4],[1.6,0.02,3.3],[2.4,0.02,3.4]]);
 bees(HX.LogHouse,[5.8,1.6,-1.5],5,1.4);
 bees(HX.LogHouse,[0,2.6,0.5],7,3.4);
@@ -700,10 +703,10 @@ const houseShots={
   ForestHouse:{angle:-6,pitch:25,width:8.5,height:5.7,eye:1.85,detail:2.7},
   PinkHouse:  {angle:18,pitch:23,width:9.4,height:6.6,eye:2.3,detail:3.0},
   StoneHouse: {angle:19,pitch:23,width:9.9,height:6.4,eye:1.48,detail:2.9,forward:1.7},
-  TreeHouse:  {angle:-39,pitch:25,width:10.2,height:9.0,eye:3.5,detail:2.9},
+  TreeHouse:  {angle:-27,pitch:29,width:9.8,height:8.6,eye:3.7,detail:2.9},
   MillHouse:  {angle:14,pitch:19,width:6.8,height:6.6,eye:2.6,detail:4.1},
   DomeHouse:  {angle:-20,pitch:19,width:9.2,height:5.8,eye:1.45,detail:2.75},
-  JunkHouse:  {angle:18,pitch:21,width:7.5,height:6.8,eye:2.6,detail:3.2},
+  JunkHouse:  {angle:11,pitch:18,width:8.3,height:6.5,eye:2.55,detail:3.2},
   LogHouse:   {angle:22,pitch:24,width:10.5,height:7.0,eye:2.25,detail:3.0},
   BlueHouse:  {angle:18,pitch:25,width:10.5,height:8.2,eye:1.5,detail:3.1}
 };
@@ -753,6 +756,7 @@ let ch=100, first=true, last=performance.now(), shiftS=0, px=0, py=0, t0=last, l
 let azimuth=0,elevation=0,screenX=0,screenY=0;
 function frame(now){
   const dt=Math.min(.5,(now-last)/1000); last=now; const k1=window.__snap||reduce?1:1-Math.exp(-dt*6), k2=1-Math.exp(-dt*3), t=(now-t0)/1000;
+  if(cutToSection){updateTour();focus=null;first=true;cutToSection=false;}
   if(!sceneAvailable) return;
   const u=tour;
   const i=Math.min(N-2,Math.floor(u)), f=u-i;
@@ -771,7 +775,7 @@ function frame(now){
   screenX+=((A.x+(B.x-A.x)*e)-screenX)*blend;
   screenY+=((A.y+(B.y-A.y)*e)-screenY)*blend;
   if(first){ ct.copy(T); ch=hh; first=false; } else { ct.lerp(T,k1); ch+=(hh-ch)*k1; }
-  shiftS+=(shift-shiftS)*k1; px+=(mx-px)*k2; py+=(my-py)*k2;
+  shiftS+=(shift-shiftS)*blend; px+=(mx-px)*k2; py+=(my-py)*k2;
   const asp=W/H;
   camera.left=-ch*asp; camera.right=ch*asp; camera.top=ch; camera.bottom=-ch;
   cameraDirection.set(Math.sin(azimuth)*Math.cos(elevation),Math.sin(elevation),Math.cos(azimuth)*Math.cos(elevation));
