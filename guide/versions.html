@@ -1,0 +1,123 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дома долины · до и после</title>
+<style>
+@font-face{font-family:Cygre;src:url(../fonts/Cygre-Regular.woff2)}*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#27372d;font:17px Cygre,system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:clamp(16px,4vw,50px)}a{color:inherit}h1{font:clamp(32px,5vw,66px)/1 Georgia,serif;margin:24px 0}nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}button{font:inherit;padding:7px 14px;border:1px solid #c7c5b9;background:#fffdf5;color:inherit;border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#60384e;color:white}section{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;border:1px solid #d7cfc0;background:#ded7c7}
+canvas{display:block;width:100%;height:clamp(320px,43vw,510px);touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}
+.labels span{background:radial-gradient(ellipse at 46% 37%,#fff9e9 0%,#f2e9d8 54%,#d9cebb 100%);padding:16px 20px;font:500 14px Cygre,system-ui;letter-spacing:.025em;color:#534a3e}
+.labels span+span{border-left:1px solid #c7bbae}
+@media(max-width:600px){.labels{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.labels span+span{border-left:0;border-top:1px solid #c7bbae}canvas{height:clamp(480px,76svh,700px)}.labels span{padding:10px 14px}}
+#status{position:absolute;bottom:12px;left:12px;background:#fff9eb;padding:4px 9px;border-radius:8px}#status:empty{display:none}p{line-height:1.4}canvas:focus-visible{outline:3px solid #815477;outline-offset:-4px}
+</style></head><body><main><a href="./#compare-house">← В гайд</a><h1>Как изменились дома</h1><nav aria-label="Выбрать дом"></nav><section><div class="labels"><span>Claude Opus 5.5</span><span>GPT Astra 6.2</span></div><canvas tabindex="0" aria-label="Две модели. Вращай мышью, пальцем или стрелками клавиатуры."></canvas><span id="status" role="status">Загружаем модели…</span></section><p><button type="button" id="near" aria-label="Увеличить обе модели">＋</button> <button type="button" id="far" aria-label="Уменьшить обе модели">−</button></p><p>Потяни в любую сторону, чтобы повернуть обе модели. Кнопки масштаба приближают обе версии.</p></main>
+<script src="../vendor/three-r128.js"></script><script src="../plants.js"></script><script type="module">
+const names={ForestHouse:'Лосяш',PinkHouse:'Нюша',StoneHouse:'Бараш',TreeHouse:'Совунья',MillHouse:'Крош',DomeHouse:'Ёжик',JunkHouse:'Пин',LogHouse:'Копатыч',BlueHouse:'Кар-Карыч'};
+const canvas=document.querySelector('canvas'),status=document.querySelector('#status'),nav=document.querySelector('nav');
+let zoom=1.40,yaw=.55,pitch=.28,drag=null,ready=false,revision=0;
+function meadowGeometry(){
+  const rnd=(i,k)=>(Math.sin(i*35+k*71)*4578)%1*.5+.5;
+  const leaves=[], indices=[];
+  for(let i=0;i<4;i++){
+    const a=i*2.4, length=.17+.12*rnd(i,7), lean=.12+.12*rnd(i,8);
+    const dx=Math.cos(a), dz=Math.sin(a), offset=leaves.length/3;
+    for(const [rise,bend,width] of [[0,0,.024],[.43,.18,.042],[.78,.58,.029]]){
+      for(const side of [-1,1]) leaves.push(dx*(.03+lean*bend)-dz*width*side,length*rise,dz*(.03+lean*bend)+dx*width*side);
+    }
+    leaves.push(dx*(lean+.03),length,dz*(lean+.03));
+    for(const j of [0,1,2,1,3,2,2,3,4,3,5,4,4,5,6]) indices.push(offset+j);
+  }
+  const tuft=new THREE.BufferGeometry();
+  tuft.setAttribute('position',new THREE.Float32BufferAttribute(leaves,3));
+  tuft.setIndex(indices); tuft.computeVertexNormals();
+  return tuft;
+}
+function landscape(){
+ const group=new THREE.Group(),mat=color=>new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear(),roughness:1,envMapIntensity:.20});
+ const patch=new THREE.Shape();
+ for(let i=0;i<=96;i++){
+   const a=i*Math.PI/48,r=.97+.035*Math.sin(3*a)+.023*Math.cos(5*a);
+   const x=Math.cos(a)*r,z=Math.sin(a)*r*.84;
+   if(i===0)patch.moveTo(x,z);else patch.lineTo(x,z);
+ }
+ const soil=new THREE.ExtrudeGeometry(patch,{depth:.035,bevelEnabled:true,bevelThickness:.016,bevelSize:.018,bevelSegments:2});
+ soil.rotateX(-Math.PI/2);soil.translate(0,-.053,0);
+ const lawn=new THREE.Mesh(soil,[mat(0xa3bd70),mat(0xa79970)]);lawn.receiveShadow=true;group.add(lawn);
+ const pine=ValleyPlants.spruce(),needles=new THREE.MeshStandardMaterial({map:ValleyPlants.spruceTexture(),vertexColors:true,color:0xffffff,side:THREE.DoubleSide,roughness:1,envMapIntensity:.16});
+ for(const [x,z,h] of [[-.80,-.19,.41],[-.67,-.44,.57],[-.43,-.62,.34],[.72,-.33,.45],[.84,-.12,.28]]){
+   const tree=new THREE.Mesh(pine,needles);tree.scale.set(h*.75,h,h*.75);tree.position.set(x,-.008,z);tree.rotation.y=x*5;
+   tree.castShadow=tree.receiveShadow=true;group.add(tree);
+ }
+ const tuft=meadowGeometry(),grass=new THREE.InstancedMesh(tuft,mat(0x729655),92);
+ const petal=new THREE.SphereGeometry(1,6,4);
+ const petals=new THREE.InstancedMesh(petal,mat(0xfff3da),80),pollen=new THREE.InstancedMesh(petal,mat(0xe6ae37),16);
+ const obj=new THREE.Object3D();
+ for(let i=0;i<92;i++){
+   const angle=i*2.39996,dist=.53+.39*((i*37%97)/97);
+   const x=Math.cos(angle)*dist,z=Math.sin(angle)*dist*.81;
+   obj.position.set(x,-.006,z);obj.rotation.set(0,i,0);obj.scale.setScalar(.09+.07*(i%5)/4);obj.updateMatrix();grass.setMatrixAt(i,obj.matrix);
+   if(i<16){
+     obj.position.set(x,.018,z);obj.scale.set(.009,.005,.009);obj.updateMatrix();pollen.setMatrixAt(i,obj.matrix);
+     for(let k=0;k<5;k++){const a=k*Math.PI*2/5+i;obj.position.set(x+.012*Math.cos(a),.016,z+.012*Math.sin(a));obj.rotation.y=-a;obj.scale.set(.012,.004,.007);obj.updateMatrix();petals.setMatrixAt(i*5+k,obj.matrix);}
+   }
+ }
+ group.add(grass,petals,pollen);return group;
+}
+
+async function start(){
+ const files=await (await fetch('versions.json')).json(),loader=new THREE.GLTFLoader(),cache=new Map();
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setClearColor(0x000000,0);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.94;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ // The two stages share the same softbox reflections and light directions.
+ const studio=new THREE.Scene();studio.background=new THREE.Color(0x99938c);
+ for(const [x,y,z,w,h] of [[-5,6,4,5,4],[4,3,-5,3,6]]){
+   const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xffffff}));
+   panel.position.set(x,y,z);panel.lookAt(0,0,0);studio.add(panel);
+ }
+ const generator=new THREE.PMREMGenerator(renderer),environment=generator.fromScene(studio,.06);generator.dispose();
+ studio.children.forEach(panel=>{panel.geometry.dispose();panel.material.dispose()});
+ const keys=[],plots=[],banks=[];const meadow=landscape();
+ const scenes=[0,1].map(()=>{
+   const scene=new THREE.Scene();scene.environment=environment.texture;
+   scene.add(new THREE.HemisphereLight(0xdbeaff,0xad9c97,.46));
+   const key=new THREE.DirectionalLight(0xffddad,1);key.castShadow=true;
+   key.shadow.mapSize.set(1024,1024);key.shadow.radius=4;key.shadow.bias=-.0002;
+   scene.add(key,key.target);keys.push(key);
+   const rim=new THREE.DirectionalLight(0xcde1ff,.42);rim.position.set(4,5,-7);scene.add(rim);
+   const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.ShadowMaterial({color:0x4a3c3d,opacity:.27}));
+   ground.rotation.x=-Math.PI/2;ground.position.y=-.52;ground.receiveShadow=true;scene.add(ground);
+   const bank=banks.length?banks[0].clone():ValleyPlants.streamBank();bank.visible=false;scene.add(bank);banks.push(bank);
+   const plot=meadow.clone();plots.push(plot);scene.add(plot);
+   return scene;
+ });
+ const camera=new THREE.OrthographicCamera(),center=new THREE.Vector3();let radius=1,groups=[];
+ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight,stacked=matchMedia("(max-width:600px)").matches,half=Math.floor((stacked?h:w)/2);renderer.setSize(w,h,false);renderer.setScissorTest(true);
+  scenes.forEach((scene,i)=>{const width=stacked?w:(i?w-half:half),height=stacked?(i?h-half:half):h,aspect=width/height,extent=radius*1.07/(zoom*Math.min(1,aspect));
+   camera.left=-extent*aspect;camera.right=extent*aspect;camera.top=extent;camera.bottom=-extent;camera.near=.1;camera.far=500;camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(100).add(center);camera.lookAt(center);camera.updateProjectionMatrix();
+   const x=stacked?0:i*half,y=stacked&&!i?h-half:0;renderer.setViewport(x,y,width,height);renderer.setScissor(x,y,width,height);renderer.render(scene,camera);});}
+ function load(url){if(!cache.has(url))cache.set(url,loader.loadAsync(url).then(asset=>{asset.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.envMapIntensity=.38;}});return asset;}).catch(e=>{cache.delete(url);throw e}));return cache.get(url)}
+ async function select(){const id=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'StoneHouse',token=++revision;zoom=1.40;ready=false;status.textContent='Загружаем модели…';
+  for(const b of nav.children)b.setAttribute('aria-pressed',b.dataset.id===id);
+  groups.forEach((g,i)=>scenes[i].remove(g));groups=[];draw();
+  try{const pair=await Promise.all(files[id].map(async urls=>{const g=new THREE.Group();for(const asset of await Promise.all(urls.map(load)))g.add(asset.scene.clone());return g}));
+   if(token!==revision)return;groups=pair;const box=new THREE.Box3();groups.forEach((g,i)=>{scenes[i].add(g);box.union(new THREE.Box3().setFromObject(g))});box.getCenter(center);radius=box.getSize(new THREE.Vector3()).length()/2;yaw=id==='StoneHouse'?.24:.5;pitch=.32;
+   banks.forEach(bank=>bank.visible=id==='StoneHouse');
+   plots.forEach(plot=>{
+     plot.position.set(center.x,-.026,center.z);
+     const width=box.max.x-box.min.x,depth=box.max.z-box.min.z;
+     plot.scale.setScalar(Math.max(width*.64,depth*.77,3.7));
+   });
+   keys.forEach(key=>{
+     key.target.position.copy(center);key.position.copy(center).addScaledVector(new THREE.Vector3(-.85,.90,.78),radius*2);
+     const c=key.shadow.camera,span=radius*1.25;c.left=c.bottom=-span;c.right=c.top=span;c.near=.1;c.far=radius*6;c.updateProjectionMatrix();
+     key.shadow.normalBias=radius*.0015;
+   });ready=true;draw();status.textContent='';
+  }catch{if(token===revision)status.textContent='Не удалось загрузить модель. Нажми на имя ещё раз.';}}
+ for(const [id,label] of Object.entries(names)){const b=document.createElement('button');b.textContent=label;b.dataset.id=id;b.onclick=()=>{if(location.hash==='#'+id)select();else location.hash=id};nav.append(b)}
+ canvas.onpointerdown=e=>{if(!ready)return;drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+ function rotate(dx,dy){yaw-=dx;pitch=Math.max(-.35,Math.min(1.3,pitch+dy));draw()}
+ canvas.onpointermove=e=>{if(drag){rotate((e.clientX-drag[0])*.009,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY]}};
+ canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+ canvas.onkeydown=e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(d){e.preventDefault();rotate(...d)}};
+ function magnify(factor){zoom=Math.max(.65,Math.min(3.5,zoom*factor));draw()}
+ document.querySelector('#near').onclick=()=>magnify(1.3);document.querySelector('#far').onclick=()=>magnify(1/1.3);
+ new ResizeObserver(draw).observe(canvas);addEventListener('hashchange',select);await select();
+}
+start().catch(()=>status.textContent='Для сравнения нужен браузер с WebGL и открытый локальный сайт.');
+</script></body></html>

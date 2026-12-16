@@ -1,0 +1,94 @@
+{
+  "ForestHouse": [
+    [
+      "archive/ForestHouse_body.json",
+      "../map/ForestHouse_telescope.json"
+    ],
+    [
+      "../map/ForestHouse_body.json",
+      "../map/ForestHouse_telescope.json"
+    ]
+  ],
+  "PinkHouse": [
+    [
+      "archive/PinkHouse_body.json",
+      "../map/PinkHouse_daisy.json"
+    ],
+    [
+      "../map/PinkHouse_body.json",
+      "../map/PinkHouse_daisy.json"
+    ]
+  ],
+  "StoneHouse": [
+    [
+      "archive/StoneHouse_body.json",
+      "archive/StoneHouse_heart.json"
+    ],
+    [
+      "../map/StoneHouse_body.json",
+      "../map/StoneHouse_heart.json"
+    ]
+  ],
+  "TreeHouse": [
+    [
+      "archive/TreeHouse_body.json",
+      "../map/TreeHouse_flag.json"
+    ],
+    [
+      "../map/TreeHouse_body.json",
+      "../map/TreeHouse_flag.json"
+    ]
+  ],
+  "MillHouse": [
+    [
+      "../map/mill.json",
+      "archive/blades.json"
+    ],
+    [
+      "../map/mill.json",
+      "../map/blades.json"
+    ]
+  ],
+  "DomeHouse": [
+    [
+      "archive/DomeHouse_body.json",
+      "../map/DomeHouse_carrots.json"
+    ],
+    [
+      "../map/DomeHouse_body.json",
+      "../map/DomeHouse_cacti.json"
+    ]
+  ],
+  "JunkHouse": [
+    [
+      "archive/JunkHouse_body.json",
+      "../map/JunkHouse_valve.json",
+      "../map/JunkHouse_hand.json"
+    ],
+    [
+      "../map/JunkHouse_body.json",
+      "../map/JunkHouse_valve.json",
+      "../map/JunkHouse_hand.json"
+    ]
+  ],
+  "LogHouse": [
+    [
+      "archive/LogHouse_body.json",
+      "archive/LogHouse_pumpkin.json"
+    ],
+    [
+      "../map/LogHouse_body.json",
+      "../map/LogHouse_pumpkin.json"
+    ]
+  ],
+  "BlueHouse": [
+    [
+      "../map/BlueHouse_body.json",
+      "../map/BlueHouse_wreath.json"
+    ],
+    [
+      "../map/BlueHouse_body.json",
+      "../map/BlueHouse_wreath.json"
+    ]
+  ]
+}
