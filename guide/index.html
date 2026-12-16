@@ -1,0 +1,516 @@
+<!doctype html><html lang="ru"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23e4502f'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(0 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(30 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(90 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(150 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(210 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(270 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(300 20 20)'/%3E%3Cellipse cx='20' cy='10' rx='3.6' ry='7.5' transform='rotate(330 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5.6' fill='%23ffc94a'/%3E%3C/svg%3E">
+<title>Как построить Ромашковую долину</title>
+
+<style>
+
+
+:root{
+  --bg:#F2F2F0;--surface:#E7E7E3;--fg:#0B0B0B;--muted:#5E5E5A;--line:#CFCFC9;--accent:#C8101B;--on-accent:#FFFFFF;
+  --sans:"Golos Text",-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --serif:"PG Classic","Classic Russian","Times New Roman",Georgia,serif;
+  --mono:"PG W3","SF Mono",ui-monospace,Menlo,monospace;
+  --c:14px;color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#0B0B0B;--surface:#1A1A1A;--fg:#F2F2F0;--muted:#A3A39D;--line:#2E2E2C;--accent:#F0303B;--on-accent:#0B0B0B;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:28px 96px;display:flex;flex-direction:column;gap:88px}
+a{color:inherit}
+p{margin:0} b{font-weight:500}
+.micro{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{display:flex;flex-direction:column;gap:36px}
+h1{font-weight:300;font-size:clamp(44px,8.2vw,104px);line-height:.92;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1>span{display:block}h1>span+span{padding-left:.9em}
+h2{font-weight:300;font-size:clamp(30px,4.6vw,54px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+h3{font-weight:400;font-size:20px;line-height:1.2;letter-spacing:-.015em;margin:0}
+.s{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:1.12em}
+.lead{max-width:34em;font-size:clamp(18px,2.1vw,22px);text-indent:2.2em}
+.chamf,.chf{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.cut{clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:400 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:14px 18px;border:0;cursor:pointer;background:var(--accent);color:var(--on-accent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.btn.ghost{background:var(--surface);color:var(--fg)}
+.btn:focus-visible,.pill:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+figcaption,.figcap{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:1px solid var(--line)}
+.need a{display:block;padding:18px 18px 18px 0;border-bottom:1px solid var(--line);min-width:0;text-decoration:none}
+.need b{display:block;font-weight:500}
+.need span{color:var(--muted);font-size:15px}
+.need i{font-style:normal;font-family:var(--serif);color:var(--accent);font-size:22px;margin-right:6px}
+.need a:hover b{color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px;list-style:none;margin:0;padding-left:0}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1;color:var(--fg)}
+.facts .micro{display:block;margin-top:10px}
+.part{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;border-top:1px solid var(--fg);padding-top:20px;scroll-margin-top:16px}
+.part h2{margin:0;font-size:clamp(40px,6vw,72px)}
+.part p{max-width:30em;color:var(--muted)}
+section.step{display:flex;flex-direction:column;gap:28px;scroll-margin-top:16px;min-width:0}
+.head{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px 40px;align-items:start}
+.num{font-family:var(--serif);font-size:clamp(72px,11vw,128px);line-height:.8;color:var(--accent)}
+.num small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:14px;line-height:1.3}
+.txt{max-width:680px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.txt p:first-of-type{text-indent:2.2em}
+.txt code,.rule code{font-family:var(--mono);font-size:.82em;background:var(--surface);padding:1px 5px}
+.tip{max-width:680px;border-left:2px solid var(--accent);padding:2px 0 2px 18px;color:var(--muted);font-size:16px;display:grid;gap:6px}
+.tip b,.tip .micro{color:var(--fg)}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:s;max-width:760px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+ol.list li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+ol.list li::before{content:counter(s);font-family:var(--serif);color:var(--accent);font-size:26px;line-height:1}
+/* 3D-окна */
+.gl{position:relative;background:#e9f0f1;overflow:hidden;width:100%;aspect-ratio:16/9;touch-action:pan-y}
+.gl.tall{aspect-ratio:4/3}
+.gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl .tag,.gl .state,.gl .cap{position:absolute;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:#0B0B0B;color:#F2F2F0;padding:6px 9px}
+.gl .tag{left:14px;top:14px}
+.gl .state{left:14px;bottom:14px}
+.gl .cap{right:14px;bottom:14px;max-width:calc(100% - 28px);font-variant-numeric:tabular-nums}
+.gl .state:empty,.gl .cap:empty{display:none}
+.dots{position:absolute;right:14px;top:16px;z-index:2;display:flex;gap:4px}
+.dots i{width:6px;height:6px;background:rgba(11,11,11,.25)}
+.dots i.on{background:#C8101B}
+.under{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:12px}
+.seg,.pills{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.pill{font:400 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;border:0;padding:12px 16px;cursor:pointer;background:var(--surface);color:var(--fg);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.seg button[aria-pressed="true"],.pill[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.seg button[aria-pressed="false"]{color:var(--muted)}
+.note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+/* скролл-пролёт */
+.tour{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.tour-stage{position:sticky;top:max(16px,8vh)}
+.tour-stage .gl{aspect-ratio:4/5;max-height:84vh}
+.lotc{min-height:72vh;display:flex;align-items:center}
+.lot{width:100%;background:var(--surface);padding:22px 22px 20px;display:grid;gap:10px;transition:opacity .4s,transform .4s;opacity:.4;transform:translateY(10px)}
+.lotc.on .lot{opacity:1;transform:none}
+.lot .micro{color:var(--accent)}
+.lot h3{font-size:24px;font-weight:300;letter-spacing:-.02em}
+.lot p{font-size:16px;color:var(--muted);line-height:1.45}
+.lot .meta{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lot .pill{justify-self:start;margin-top:6px;background:var(--bg)}
+/* сравнение и правила */
+.cmp,.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.cmp>div,.vs>div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start;min-width:0}
+.cmp>div+div,.vs>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.cmp ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.cmp .bad{color:var(--accent)} .cmp .good{color:var(--fg)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--line)}
+.rule{padding:18px 18px 20px 0;border-bottom:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.rule .micro{color:var(--accent)}
+.rule p{font-size:15px;color:var(--muted);line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.panel{background:var(--surface);padding:18px;display:grid;gap:12px;min-width:0}
+#mask{width:100%;height:auto;display:block;aspect-ratio:1250/1100;background:var(--bg)}
+.bars{display:grid;gap:7px;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center}
+.bar i{display:block;height:10px;background:var(--accent)}
+.bar.land i{background:var(--muted)}
+.bar span:last-child{text-align:right;color:var(--muted)}
+pre.code{margin:0;background:var(--surface);padding:16px 18px;overflow:auto;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.55;max-width:100%}
+pre.code .k{color:var(--accent)} pre.code .c{color:var(--muted)} pre.code .s{font-family:inherit;font-size:inherit;letter-spacing:0;color:#1E8A45}
+.end{display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--fg);padding-top:20px}
+.end p{max-width:34em;color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){
+  body{font-size:17px} :root{--c:10px}
+  .wrap{gap:64px}
+  .head,.cmp,.vs,.two,.tour{grid-template-columns:minmax(0,1fr)}
+  .cmp>div+div,.vs>div+div{padding-left:0;border-left:0}
+  .gl{aspect-ratio:4/3}.gl.tall{aspect-ratio:1/1}
+  .tour-stage{top:8px;z-index:3}
+  .tour-stage .gl{aspect-ratio:4/3;max-height:46vh}
+  .lotc{min-height:60vh;align-items:flex-end;padding-bottom:12vh}
+  .bar{grid-template-columns:96px 1fr 52px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head><body>
+<style>
+@font-face{font-family:Cygre;src:url(../fonts/Cygre-Regular.woff2)}:root{--sans:Cygre,system-ui,sans-serif}
+.chapter-nav{position:sticky;top:0;z-index:20;display:flex;gap:5px;background:var(--bg);padding:8px max(16px,calc((100% - 1000px)/2));overflow-x:auto;scrollbar-width:thin}
+.chapter-nav a,.atlas-houses button{border:1px solid transparent;border-radius:40px;padding:7px 15px;color:#222;text-decoration:none;white-space:nowrap;font:500 15px/1.45 var(--sans);cursor:pointer}
+.chapter-nav a{background:var(--tab)}.chapter-nav a[aria-current]{box-shadow:inset 0 0 0 2px #272326}
+.step,#v-model{scroll-margin-top:65px}.atlas{overflow:hidden;background:#f8efd9;color:#292822;border-radius:24px}.atlas-screen img{display:block;width:100%;height:clamp(220px,40vw,410px);object-fit:cover}.atlas-info{padding:20px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:15px}.atlas-info h2{font:34px/1.1 var(--serif);margin:0 0 6px}.atlas-info p{font-size:16px}.atlas-info a{flex:none}.atlas-houses{display:flex;gap:6px;flex-wrap:wrap;padding:8px 24px 22px}.atlas-houses button{background:#fffaf0;border-color:#d5c9b1}.atlas-houses button[aria-pressed=true]{background:#6d3156;color:white}
+@media(max-width:650px){.atlas-info{align-items:flex-start;flex-direction:column}.atlas-info,.atlas-houses{padding-inline:15px}.atlas-houses button{padding:6px 11px}.tour-stage{top:56px}}
+#compare-house{scroll-margin-top:66px}#compare-house h3{font:clamp(28px,4vw,48px)/1.1 var(--serif);margin:0 0 14px}.compare-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-top:14px}.compare-pair.solo{grid-template-columns:1fr}.compare-pair img,.compare-pair .gl.tall{display:block;width:100%;height:auto;aspect-ratio:16/10;min-height:0}.compare-pair img{object-fit:contain;background:#e6e7df;border-radius:12px}.compare-pair p{font-size:14px;margin-top:6px}#m-cap{pointer-events:none}
+@media(max-width:620px){.compare-pair{grid-template-columns:1fr}.compare-pair img,.compare-pair .gl.tall{aspect-ratio:16/9}}
+</style><nav class="chapter-nav" aria-label="Главы гайда"><a href="#s1" style="--tab:#fed36d">Идея</a><a href="#s2" style="--tab:#ff9cb0">Модели</a><a href="#s3" style="--tab:#a5dfab">Сборка</a><a href="#s4" style="--tab:#aac9ff">Камера</a><a href="#s5" style="--tab:#f5b78a">Лёгкое 3D</a><a href="#s6" style="--tab:#c5b4f7">React</a><a href="#s7" style="--tab:#e3ee89">Находки</a></nav>
+<div class="wrap">
+<header><div class="top micro"><span>Гайд · Perasperadastra</span><span>Кейс · Blender + MCP + three.js</span></div>
+<h1><span>Как мы построили</span><span><span class="s">Ромашковую долину</span></span></h1>
+<p class="lead">Девять домиков из мультфильма, смоделированных в Blender через Claude, и одна изометрическая долина на three.js. Разбираем по шагам: идея, моделирование, сборка сцены, пролёт камеры, правила лёгкого 3D и как такое делают на React.</p>
+<div class="btns"><a class="btn" href="../" target="_blank" rel="noopener">Открыть сайт ↗</a><a class="btn ghost" href="https://github.com/perasperadastranew/romashka" target="_blank" rel="noopener">Код на GitHub ↗</a></div>
+</header>
+
+<section class="atlas" aria-label="Дома долины"><div class="atlas-screen"><img id="atlas-img" width="1440" height="810" src="../views/stonehouse.webp" alt="Дом Бараша у ручья"></div><div class="atlas-info"><div><h2 id="atlas-name">Бараш</h2><p id="atlas-detail">Родник у крыльца переходит в ручей. На берегу лежит сложенный листок.</p></div><a class="btn" id="atlas-open" href="#compare-house">Рассмотреть в 3D ↓</a></div><div class="atlas-houses" role="group" aria-label="Выбрать хозяина дома"><button type="button" data-house="0" aria-pressed="false">Лосяш</button><button type="button" data-house="1" aria-pressed="false">Нюша</button><button type="button" data-house="2" aria-pressed="true">Бараш</button><button type="button" data-house="3" aria-pressed="false">Совунья</button><button type="button" data-house="4" aria-pressed="false">Крош</button><button type="button" data-house="5" aria-pressed="false">Ёжик</button><button type="button" data-house="6" aria-pressed="false">Пин</button><button type="button" data-house="7" aria-pressed="false">Копатыч</button><button type="button" data-house="8" aria-pressed="false">Кар-Карыч</button></div></section>
+
+<ul class="facts">
+<li><b>9</b><span class="micro">домов из мультфильма</span></li><li><b>20</b><span class="micro">файл с моделями</span></li><li><b>20 МБ</b><span class="micro">моделей на всю долину</span></li><li><b>0</b><span class="micro">шагов сборки</span></li>
+</ul>
+
+<div><p class="micro" style="margin:0 0 12px">Что внутри</p><nav class="need" aria-label="Разделы">
+<a href="#s1"><b><i>01</i>Идея</b><span>Долина как посёлок</span></a>
+<a href="#s2"><b><i>02</i>Моделирование</b><span>Blender через MCP</span></a>
+<a href="#s3"><b><i>03</i>Сборка</b><span>Девять домов на карте</span></a>
+<a href="#s4"><b><i>04</i>Камера</b><span>Облёт и изометрия</span></a>
+<a href="#s5"><b><i>05</i>Веб-кодинг</b><span>Правила лёгкого 3D</span></a>
+<a href="#s6"><b><i>06</i>React и идея</b><span>Лайфхаки и концепции</span></a>
+<a href="#s7"><b><i>07</i>Находки</b><span>Листок у ручья</span></a></nav></div>
+
+<div class="part"><h2>Часть I. <span class="s">Как сделано</span></h2><p>От идеи посёлка до лёгкой изометрической сцены в браузере.</p></div>
+
+<section class="step" id="s1"><div class="head"><div class="num">01<small>Идея</small></div><div class="txt"><h2>Долина как коттеджный <span class="s">посёлок</span></h2><p>Ромашковая долина и так устроена как посёлок: у каждого героя свой дом, свой участок и свой характер. Мы просто назвали это вслух. Сайт стал генпланом, домики стали лотами, а описания написаны языком риелтора: «Мох на крыше входит в стоимость и растёт бесплатно».</p><p>Такая рамка сразу решила структуру: один экран на один лот, карточка с названием, коротким текстом и одной кнопкой, которая что-то крутит в доме. Листай карточки: камера перелетает от лота к лоту и разворачивается к фасаду, как на сайте.</p></div></div>
+
+<div class="tour">
+  <div class="tour-stage"><div class="gl chamf" id="v-lots"><span class="tag" id="l-tag">Лот 01</span><span class="dots" id="l-dots"></span><span class="state" data-state>Долина загружается…</span></div></div>
+  <div class="tour-cards" id="lots"></div>
+</div>
+</section>
+
+<section class="step" id="s2"><div class="head"><div class="num">02<small>Моделирование</small></div><div class="txt"><h2>Домики из <span class="s">мультфильма</span> в Blender</h2><p>Готовых 3D-моделей не было, поэтому каждый дом собирали заново по кадрам мультфильма. Blender подключён к Claude через MCP: Claude видит сцену, пишет Python-код для Blender и сразу проверяет результат по скриншоту.</p></div></div>
+
+<ol class="list">
+<li><div><b>Референсы.</b> 3–4 кадра дома с разных сторон. Чем понятнее силуэт на кадре, тем меньше правок потом.</div></li>
+<li><div><b>Блокинг примитивами.</b> Сначала цилиндры, кубы и сферы в правильных пропорциях. Детали только после того, как силуэт совпал.</div></li>
+<li><div><b>Детали и материалы.</b> Окна, черепица, плющ, заборы. Материалы матовые, цвета как в мультфильме.</div></li>
+<li><div><b>Подвижное отдельно.</b> Ромашка на двери, лопасти мельницы, флаг, вентиль — отдельные объекты с точкой вращения. Их потом крутит код сайта.</div></li>
+<li><div><b>Экспорт.</b> Тело дома и каждая подвижная деталь уходят в свой glTF-файл.</div></li>
+</ol>
+<figure id="compare-house"><h3>Дом Бараша и другие модели</h3><a id="compare-versions" class="pill" href="versions.html#StoneHouse">Сравнить Claude Opus 5.5 и GPT Astra 6.2 ↗</a>
+  <div class="under"><div class="pills" id="m-houses" role="group" aria-label="Выбрать дом в мастерской"></div></div>
+  <div class="compare-pair"><div id="frame-reference">
+    <img src="../views/stonehouse.webp" width="1280" height="720" loading="lazy" alt="Дом Бараша на карте долины у ручья">
+    <p>На карте · Референс из серии <a href="https://www.dailymotion.com/video/x6hu52z" target="_blank" rel="noopener">«Право на одиночество» ↗</a></p>
+  </div>
+  <div class="gl tall chamf" id="v-model"><span class="tag">3D · поворачивай дом</span><span class="state" data-state>Модель загружается…</span><span class="cap" id="m-cap"></span></div></div>
+  <div class="under">
+    <div class="seg" role="group" aria-label="Вид"><button type="button" data-mode="color" aria-pressed="true">Цвет</button><button type="button" data-mode="clay" aria-pressed="false">Глина + детали</button><button type="button" data-mode="wire" aria-pressed="false">Сетка</button></div>
+    <button class="btn" type="button" id="m-act">Крутануть деталь ↻</button>
+  </div>
+</figure>
+<div class="tip"><p><b>Где ускорить.</b> Один дом — одна сессия. Когда в сцене один объект, Claude не путает имена и не ломает соседей. Сразу договоритесь о масштабе (1 юнит = 1 метр) и о том, что начало координат стоит у основания дома: тогда сборка карты сводится к трём числам на дом.</p></div>
+</section>
+
+<section class="step" id="s3"><div class="head"><div class="num">03<small>Сборка</small></div><div class="txt"><h2>Девять домов на одной <span class="s">карте</span></h2><p>Землю, озеро и ручьи смоделировали одним объектом <code>land</code>. Дома не вклеивали в эту сцену: у каждого в коде есть только координаты <code>x</code>, <code>z</code> и поворот. Поэтому любой дом можно переставить, не трогая Blender.</p></div></div>
+
+<figure>
+  <div class="gl chamf" id="v-build"><span class="tag">Сборка генплана</span><span class="state" data-state>Карта загружается…</span><span class="cap" id="b-cap"></span></div>
+  <div class="under"><span class="note" id="b-note">Дома встают по координатам из кода</span><button class="btn" type="button" id="b-again">Собрать заново ↻</button></div>
+</figure>
+</section>
+
+<section class="step" id="s4"><div class="head"><div class="num">04<small>Камера</small></div><div class="txt"><h2>Сначала облёт, потом <span class="s">изометрия</span></h2><p>Первая версия летала вокруг каждого дома по кругу, как дрон. На словах звучит кинематографично, а в браузере выглядело не очень: горизонт всё время качается, дома разного размера то лезут в камеру, то теряются, и глазу не за что зацепиться.</p><p>В итоге оставили ортографическую камеру. Она всегда смотрит под одним углом, как на генплане, и только сдвигается и приближается от дома к дому. Переключи режимы и сравни на тех же моделях.</p></div></div>
+
+<figure>
+  <div class="gl chamf" id="v-tour"><span class="tag" id="t-tag">Финал · изометрия</span><span class="state" data-state>Долина загружается…</span><span class="cap" id="t-cap"></span></div>
+  <div class="under">
+    <div class="seg" role="group" aria-label="Камера"><button type="button" data-cam="orbit" aria-pressed="false">Версия 1 · облёт</button><button type="button" data-cam="ortho" aria-pressed="true">Финал · изометрия</button></div>
+    <span class="note">Лот меняется каждые 4 секунды</span>
+  </div>
+</figure>
+<div class="cmp">
+  <div><span class="micro bad">Облёт с перспективой</span><ul><li>горизонт и масштаб меняются каждую секунду</li><li>большие дома не влезают, маленькие теряются</li><li>подписи к домам прыгают по экрану</li><li>на телефоне укачивает</li></ul></div>
+  <div><span class="micro good">Ортографическая изометрия</span><ul><li>один угол на весь сайт, как на генплане</li><li>дом всегда в кадре целиком</li><li>подписи стоят на месте</li><li>между домами камера просто отдаляется и приближается</li></ul></div>
+</div>
+</section>
+
+<section class="step" id="s5"><div class="head"><div class="num">05<small>Веб-кодинг</small></div><div class="txt"><h2>Правила, которые держат 3D <span class="s">лёгким</span></h2><p>Карта работает на three.js. Модели лежат в <code>map/</code>, растения собраны в <code>plants.js</code>. Вот что из кода стоит забрать в свои проекты.</p></div></div>
+
+<div class="rules">
+  <div class="rule"><span class="micro">01 · Части отдельно</span><h3>Тело и подвижные детали в разных файлах</h3><p>Деталь висит на своей точке вращения (pivot), её крутит код. Анимации в Blender не нужны, а кнопка «Крутануть ромашку» — это три строки.</p></div>
+  <div class="rule"><span class="micro">02 · Дорожки без геометрии</span><h3>Маска вместо тысяч полигонов</h3><p>Дорожки, газоны и вода нарисованы одной картинкой <code>paths.png</code> на 173 КБ. Шейдер земли читает её каналы и красит поверхность.</p></div>
+  <div class="rule"><span class="micro">03 · Инстансы</span><h3>Сотни цветов одним вызовом</h3><p>Цветы, кусты, камни и фонари — <code>InstancedMesh</code>. Тысяча ромашек стоит видеокарте как одна.</p></div>
+  <div class="rule"><span class="micro">04 · Без карты окружения</span><h3>Блики нарисованы в шейдере</h3><p>Отражение неба на стекле и металле — пара строк в шейдере материала вместо тяжёлой HDRI.</p></div>
+  <div class="rule"><span class="micro">05 · Тени облаков</span><h3>Невидимые сферы</h3><p>Облака не рисуются, они только отбрасывают тень. По долине бегут пятна, а вид на дома ничего не закрывает.</p></div>
+  <div class="rule"><span class="micro">06 · Бесконечная долина</span><h3>Земля повторяется зеркально</h3><p>Одна модель земли клонируется сеткой 5×5 с отражением. Край карты не виден, а геометрия в памяти одна.</p></div>
+  <div class="rule"><span class="micro">07 · Погода шейдером</span><h3>Снег ложится сверху</h3><p>Снег покрывает только поверхности, которые смотрят вверх, дождь слегка темнит всё. Ни одной новой модели.</p></div>
+  <div class="rule"><span class="micro">08 · Потолки</span><h3>Плотность пикселей не выше 2</h3><p><code>pixelRatio ≤ 2</code>, одна карта теней 2048, текстуры без мипмапов. На ретине разницы не видно, а телефон не греется.</p></div>
+</div>
+<div class="two">
+  <div class="panel chamf"><span class="micro">paths.png · три канала = три слоя</span><canvas id="mask" width="625" height="550"></canvas><div class="seg" role="group" aria-label="Каналы"><button type="button" data-ch="0" aria-pressed="true">R · дорожки</button><button type="button" data-ch="1" aria-pressed="true">G · газоны</button><button type="button" data-ch="2" aria-pressed="true">B · вода</button></div></div>
+  <div class="panel chamf"><span class="micro">Вес моделей · МБ</span><div class="bars" id="bars"></div><p class="note" id="bars-note" style="text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:14px"></p></div>
+</div>
+<div class="tip"><p><b>Следующий шаг.</b> Модели лежат как glTF в JSON, около 20 МБ на всю долину. Сжатие геометрии Draco или meshopt обычно уменьшает такие файлы в несколько раз. Это первое, что стоит сделать перед боевым запуском.</p></div>
+</section>
+
+<div class="part"><h2>Часть II. <span class="s">React и идея</span></h2><p>Как такие сайты собирают в студиях и откуда берутся концепции.</p></div>
+
+<section class="step" id="s6"><div class="head"><div class="num">06<small>React и концепция</small></div><div class="txt"><h2>Как такое собирают на React и откуда берётся <span class="s">идея</span></h2>
+      <p>Наша долина написана на чистом three.js в одном файле: так быстрее всего начать, и Claude легче держать весь код в голове. Когда проект растёт (много экранов, общее состояние, контент из CMS), студии переходят на React и React Three Fiber. Там 3D-сцену описывают так же, как интерфейс: компонентами.</p>
+      <p>Суть React в одной фразе: <b>интерфейс — это функция от состояния</b>. Ты меняешь состояние «активный лот = 3», а React сам перерисовывает карточку, кнопку и камеру. Вручную ничего не ищешь и не обновляешь.</p>
+    </div></div>
+
+    <div class="vs">
+      <div><span class="micro">Как у нас · three.js</span><pre class="code"><span class="c">// создать, загрузить, добавить, обновлять в цикле</span>
+<span class="k">const</span> g = <span class="k">new</span> THREE.Group()
+g.position.set(h.x, 0, h.z)
+loader.load(<span class="s">'../map/PinkHouse_body.json'</span>, gl =&gt; g.add(gl.scene))
+scene.add(g)
+<span class="k">function</span> frame(){ daisy.rotation.z += <span class="s">.01</span> }</pre></div>
+      <div><span class="micro">То же на React Three Fiber</span><pre class="code"><span class="k">function</span> House({ file, x, z, rot }) {
+  <span class="k">const</span> { scene } = useGLTF(<span class="s">`/map/${file}.glb`</span>)
+  <span class="k">const</span> daisy = useRef()
+  useFrame((_, dt) =&gt; daisy.current.rotation.z += dt)
+  <span class="k">return</span> &lt;primitive object={scene} position={[x, 0, z]} rotation-y={rot} /&gt;
+}
+&lt;Canvas&gt;{houses.map(h =&gt; &lt;House key={h.file} {...h} /&gt;)}&lt;/Canvas&gt;</pre></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="micro">01 · Дом = компонент</span><h3>Один файл на один дом</h3><p><code>&lt;House&gt;</code> получает координаты и модель. Девять домов — это девять строк в массиве, а не девять копий кода.</p></div>
+      <div class="rule"><span class="micro">02 · drei</span><h3>Готовые помощники вместо велосипедов</h3><p>Библиотека drei даёт <code>useGLTF</code> (загрузка с кэшем), <code>OrthographicCamera</code>, <code>ScrollControls</code> (скролл двигает камеру) и <code>Html</code> для подписей прямо в 3D.</p></div>
+      <div class="rule"><span class="micro">03 · Модель → код</span><h3>gltfjsx делает из модели компонент</h3><p>Команда <code>npx gltfjsx house.glb</code> превращает модель в JSX, где у каждой детали есть имя. Ромашку на двери сразу видно и можно крутить.</p></div>
+      <div class="rule"><span class="micro">04 · Общее состояние</span><h3>Один стор на сцену и интерфейс</h3><p>Активный лот и погода лежат в маленьком сторе (zustand). Кнопка в DOM и камера в 3D читают одно и то же значение, поэтому не расходятся.</p></div>
+      <div class="rule"><span class="micro">05 · Главная ловушка</span><h3>Не гонять setState 60 раз в секунду</h3><p>Анимацию делают в <code>useFrame</code> через <code>ref</code>, напрямую меняя объект. Через состояние React будет перерисовывать всё дерево каждый кадр, и сайт задохнётся.</p></div>
+      <div class="rule"><span class="micro">06 · Загрузка по мере пролёта</span><h3>Suspense и preload</h3><p>Дальние домики подгружаются, пока камера летит к ближним. Первый экран открывается быстро, а 20 МБ моделей не встают в очередь сразу.</p></div>
+      <div class="rule"><span class="micro">07 · Старт с Claude</span><h3>Сначала пустая сцена, потом по компоненту</h3><p>Промпт: «Сделай проект Vite + React + React Three Fiber: один дом из GLB, тени, ортографическая камера». Когда это работает, добавляй по одному: землю, второй дом, скролл, кнопку.</p></div>
+      <div class="rule"><span class="micro">08 · Когда React не нужен</span><h3>Один экран — можно без него</h3><p>Если сайт — одна сцена и пара кнопок, чистый three.js проще и легче. React окупается, когда экранов и состояний становится много.</p></div>
+    </div>
+    <div class="txt" style="padding-top:20px"><h2>Как придумать такую <span class="s">концепцию</span></h2></div>
+    <ol class="list">
+      <li><div><b>Найди рамку из жизни.</b> Не «сайт про героев», а «коттеджный посёлок». Рамка сразу даёт структуру (лоты), язык текстов (риелтор) и шутки («мох растёт бесплатно»).</div></li>
+      <li><div><b>Один экран — одна мысль.</b> Лот, карточка, одно действие. Если на экране три кнопки, пользователь не нажмёт ни одну.</div></li>
+      <li><div><b>Дай объекту телесное действие.</b> Крутануть ромашку, раскрутить лопасти, качнуть тыкву. Маленький отклик запоминается лучше длинного текста.</div></li>
+      <li><div><b>Стиль из ограничения.</b> Одна камера под одним углом стала почерком сайта. Ограничь себя: один ракурс, одна палитра, один тип движения.</div></li>
+      <li><div><b>Проверь идею на кубах.</b> За вечер поставь белые кубы на места домов и сделай пролёт камеры. Если на кубах не цепляет, модели не спасут.</div></li>
+      <li><div><b>Смотри, как делают другие.</b> Портфолио Bruno Simon (машинка по 3D-миру), сайты с наградами Awwwards в разделе WebGL, игры вроде Monument Valley для изометрии.</div></li>
+    </ol>
+    <div class="tip"><b>Промпт для старта концепции.</b><p>«Вот тема: [что показываем]. Предложи 5 метафор из реальной жизни, через которые это можно показать на сайте. Для каждой: структура экранов, одно действие пользователя на экран и тон текстов».</p></div>
+
+
+
+</section>
+
+<section id="s7" class="step"><div class="head"><div class="num">07<small>Находки</small></div><div class="txt"><h2>Страничка <span class="s">у ручья</span></h2><p>У Бараша ветер уносит строчку прямо в пейзаж. Сложенный листок лежит у кромки воды. Если нажать на него, он разворачивается в страницу с двустишием.</p></div></div><ol class="list"><li><div><b>Сначала предмет.</b> Две плоскости образуют бумажный сгиб. Штрихи чернил помогают заметить листок на берегу.</div></li><li><div><b>Затем попадание.</b> Сцена переводит координаты листка в точку экрана. Область нажатия шире самого листка, поэтому его удобно открыть пальцем.</div></li><li><div><b>И память.</b> Первая находка попадает в счётчик и сохраняется в этом браузере. Листок можно открыть ещё раз, чтобы перечитать строки.</div></li></ol><a class="btn" href="../#stonehouse">Найти листок у Бараша ↗</a></section><div class="end"><span class="micro">Ромашковая долина · концепт</span><h2>Открой долину и покрути <span class="s">ромашку</span> сам</h2><p>Получился живой генплан: девять домов, у каждого своя деталь, которая крутится по кнопке, вокруг летают бабочки и бумажные самолётики, сверху переключается погода. Всё открывается по ссылке, без сервера и сборки.</p><div class="btns"><a class="btn" href="../" target="_blank" rel="noopener">Открыть долину ↗</a><a class="btn ghost" href="https://github.com/perasperadastranew/romashka" target="_blank" rel="noopener">Репозиторий ↗</a></div></div>
+<footer class="micro"><span>Perasperadastra · гайд по кейсу</span><span>perasperadastra.ru</span></footer>
+</div>
+
+<script src="../vendor/three-r128.js"></script>
+<script>
+(function(){
+const HOUSES=[{"file": "ForestHouse", "short": "Шалаш", "name": "Шалаш-студия в лесу", "text": "Свободная планировка: стен нет, есть скаты. Мох на крыше входит в стоимость и растёт бесплатно.", "meta": "Вид на звёзды · отделка: брёвна", "btn": "Покрутить телескоп", "min": [-99.87, -0.24, 15.24], "max": [-87.74, 7.42, 30.15], "x": -93.8, "z": 24.85, "y": 0.0, "rot": 0.4363, "parts": [{"id": "telescope", "p": [-3.2, 1.05, 1.4], "ax": [0, 1, 0], "mode": "kick", "a": 0.5, "w": 0.5}]}, {"file": "PinkHouse", "short": "Розовый", "name": "Розовый дом с палисадником", "text": "Видовое жильё в один этаж. Дым над трубой завивается сам, ромашка на двери крутится по требованию.", "meta": "Двор без машин · забор по периметру", "btn": "Крутануть ромашку", "min": [-80.74, -0.2, -15.2], "max": [-68.01, 5.6, -4.51], "x": -74.55, "z": -10.15, "y": 0.0, "rot": 0.3491, "parts": [{"id": "daisy", "p": [0.0, 1.061, 1.758], "ax": [0, 0, 1], "mode": "spin", "a": 0.5, "w": 0}]}, {"file": "StoneHouse", "short": "Каменный", "name": "Каменный особняк", "text": "Толстые стены и плющ вместо фасадной подсветки. Сердце на кронштейне служит единственной вывеской в посёлке.", "meta": "Каменный родник · три ступени до двери", "btn": "Качнуть сердце", "min": [-47.84, -0.35, -55.25], "max": [-33.63, 5.94, -46.15], "x": -39.55, "z": -50.4, "y": 0.0, "rot": 0.1745, "parts": [{"id": "heart", "p": [2.09809, 3.54, -0.09449], "ax": [0.731354, 0, 0.681998], "mode": "pendulum", "w": 4.4}]}, {"file": "TreeHouse", "short": "На клёне", "name": "Пентхаус на клёне", "text": "Самый высокий этаж в долине. Лифта нет, зато есть лестница вверх и горка вниз.", "meta": "Потолки до кроны · круговая терраса", "btn": "Развернуть флаг", "min": [43.35, -2.81, -76.02], "max": [52.46, 8.08, -66.88], "x": 47.95, "z": -71.4, "y": 0.0, "rot": 0.55, "parts": [{"id": "flag", "p": [0.1, 7.2, -0.0], "ax": [0, 1, 0], "mode": "kick", "a": 0.45, "w": 0.9}]}, {"file": "MillHouse", "short": "Мельница", "name": "Лофт в мельнице", "text": "Бывшее производственное здание. Лопасти работают как вентиляция и как достопримечательность.", "meta": "Центр долины · дощатый настил", "btn": "Раскрутить лопасти", "min": [1.04, -0.04, 0.57], "max": [5.19, 5.78, 3.9], "x": 2.45, "z": 2.1, "y": 0.0, "rot": -0.3491, "parts": [{"id": "blades", "p": [0, 3.78, 0.6], "ax": [0, 0, 1], "mode": "spin", "a": 0.9, "w": 0}]}, {"file": "DomeHouse", "short": "Купол", "name": "Дом-купол у ручья", "text": "С крыльца по каменному мостику можно сразу выйти на прогулку. У яблони Ёжик выставил на солнце коллекцию кактусов.", "meta": "Яблоня, груша, апельсин · мост через ручей", "btn": "Рассмотреть кактусы", "min": [25.22, -1.4, 17.19], "max": [33.89, 3.85, 25.7], "x": 30.45, "z": 21.35, "y": 0.0, "rot": -0.1745, "parts": [{"id": "cacti", "p": [-3.75, 0.58, 0.92], "ax": [0, 1, 0], "mode": "inspect", "a": 0, "w": 0}]}, {"file": "JunkHouse", "short": "Батисфера", "name": "Батисфера на сваях", "text": "Жильё для тех, кто всё чинит сам. Вентиль крутится, часы идут, остальное в процессе.", "meta": "Первая линия · состояние творческое", "btn": "Крутить вентиль", "min": [72.18, -0.05, 44.4], "max": [78.09, 5.65, 48.46], "x": 74.2, "z": 45.85, "y": 0.1, "rot": -0.6109, "parts": [{"id": "valve", "p": [0.0, 2.599, 1.497], "ax": [0, 0, 1], "mode": "spin", "a": 0.7, "w": 0}, {"id": "hand", "p": [0.0, 3.89, 1.061], "ax": [0, 0, 1], "mode": "spin", "a": -1.6, "w": 0}]}, {"file": "LogHouse", "short": "Сруб", "name": "Сруб под соломой", "text": "Экологичнее некуда: брёвна, солома и тыква под коньком. Сарай и вилы идут бонусом.", "meta": "Участок с забором · две яблони", "btn": "Качнуть тыкву", "min": [-34.94, -0.25, 66.81], "max": [-19.92, 5.54, 77.18], "x": -27.3, "z": 73.85, "y": 0.0, "rot": 0.0873, "parts": [{"id": "pumpkin", "p": [0.5, 4.565, 2.49], "ax": [0, 0, 1], "mode": "swing", "a": 0.16, "w": 1.6}]}, {"file": "BlueHouse", "short": "С колоннами", "name": "Особняк с колоннами", "text": "Классика: портик, балюстрада, венок над входом. Для тех, кому важны статус и скамейка у пруда.", "meta": "Пруд с отмелью · фонарь у дорожки", "btn": "Крутануть венок", "min": [-49.4, -0.36, 31.92], "max": [-32.58, 7.34, 44.1], "x": -41.3, "z": 40.6, "y": 0.0, "rot": 0.0, "parts": [{"id": "wreath", "p": [0.0, 3.9, 0.87], "ax": [0, 0, 1], "mode": "spin", "a": 0.4, "w": 0}]}];
+const SIZES={"ForestHouse_telescope": 15876, "LogHouse_body": 2097514, "PinkHouse_body": 2247146, "land": 5515378, "BlueHouse_wreath": 59624, "StoneHouse_heart": 46777, "ForestHouse_body": 1802097, "DomeHouse_body": 1077252, "TreeHouse_body": 1117912, "mill": 921803, "PinkHouse_daisy": 38353, "DomeHouse_cacti": 145308, "StoneHouse_body": 1527645, "JunkHouse_valve": 25591, "JunkHouse_body": 898772, "JunkHouse_hand": 13361, "BlueHouse_body": 1884324, "TreeHouse_flag": 43982, "LogHouse_pumpkin": 57995, "blades": 136433};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, LITE=/lite/.test(location.search);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const mb=b=>(b/1e6).toFixed(b<1e6?2:1).replace('.',',');
+
+
+let chosenHouse=2;
+const owners=["Лосяш", "Нюша", "Бараш", "Совунья", "Крош", "Ёжик", "Пин", "Копатыч", "Кар-Карыч"], notes=["Низкие скаты шалаша и телескоп на лесной поляне.", "От штакетника до крыльца идёт дорожка между розами.", "Родник у крыльца переходит в ручей. На берегу лежит сложенный листок.", "Между ветвями клёна видна терраса. С одной стороны лестница, с другой — горка.", "У лопастей общая ось в центре ступицы.", "Кактусы собраны у яблони, а крыльцо выходит к мостку.", "На корпусе видны клёпки, рядом со сваями стоит верстак с тисками.", "Над бревенчатыми стенами лежит соломенная крыша с тыквой на коньке.", "Дорожка ведёт мимо пруда к портику с колоннами."];
+$('#atlas-open').addEventListener('click',()=>$('#m-houses [data-i="'+chosenHouse+'"]')?.click());
+$('.atlas-houses').addEventListener('click',event=>{
+  const button=event.target.closest('[data-house]'); if(!button)return;
+  chosenHouse=Number(button.dataset.house); const h=HOUSES[chosenHouse];
+  $('#atlas-img').src='../views/'+h.file.toLowerCase()+'.webp';$('#atlas-img').alt=h.name;
+  $('#atlas-name').textContent=owners[chosenHouse];$('#atlas-detail').textContent=notes[chosenHouse];
+  $$('.atlas-houses button').forEach(b=>b.setAttribute('aria-pressed',b===button));
+});
+const chapterLinks=$$('.chapter-nav a'), chapterNodes=chapterLinks.map(a=>document.querySelector(a.hash));
+let currentChapter=-2;
+function highlightChapter(){
+  let active=-1;chapterNodes.forEach((node,i)=>{if(node.getBoundingClientRect().top<=innerHeight*.36)active=i;});
+  if(active===currentChapter)return;currentChapter=active;
+  chapterLinks.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  if(active>=0){const nav=chapterLinks[active].parentElement;nav.scrollLeft=chapterLinks[active].offsetLeft-nav.clientWidth/2+chapterLinks[active].offsetWidth/2;}
+}
+addEventListener('scroll',highlightChapter,{passive:true});addEventListener('resize',highlightChapter);highlightChapter();
+
+// ---------- лоты ----------
+$('#lots').innerHTML=HOUSES.map((h,i)=>'<div class="lotc" data-lot="'+i+'"><div class="lot chamf"><span class="micro">Лот '+String(i+1).padStart(2,'0')+' · '+h.short+'</span><h3>'+h.name+'</h3><p>'+h.text+'</p><span class="meta">'+h.meta+'</span><button class="pill" type="button" data-kick="'+i+'">'+h.btn+' ↻</button></div></div>').join('');
+$('#l-dots').innerHTML=HOUSES.map(()=>'<i></i>').join('');
+
+// ---------- вес моделей ----------
+{ const rows=HOUSES.map(h=>{ const body=h.file==='MillHouse'?SIZES.mill:SIZES[h.file+'_body']; const parts=h.parts.reduce((s,p)=>s+(p.id==='blades'?SIZES.blades:SIZES[h.file+'_'+p.id]||0),0); return {n:h.short,b:body+parts}; });
+  rows.push({n:'Земля и вода',b:SIZES.land,land:1}); rows.sort((a,b)=>b.b-a.b); const mx=rows[0].b;
+  $('#bars').innerHTML=rows.map(r=>'<div class="bar'+(r.land?' land':'')+'"><span>'+r.n+'</span><i style="width:'+(r.b/mx*100).toFixed(1)+'%"></i><span>'+mb(r.b)+'</span></div>').join('');
+  const tot=Object.values(SIZES).reduce((a,b)=>a+b,0); $('#bars-note').textContent='Всего '+mb(tot)+' МБ.'; }
+
+// ---------- маска дорожек ----------
+{ const cv=$('#mask'), g=cv.getContext('2d'), on=[1,1,1], img=new Image(); let data=null;
+  const col=[[207,196,172],[178,222,160],[150,205,230]];
+  img.onload=()=>{ const c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const cg=c.getContext('2d'); cg.drawImage(img,0,0,c.width,c.height); data=cg.getImageData(0,0,c.width,c.height); draw(); };
+  img.src='../map/paths.png';
+  function draw(){ if(!data) return; const out=g.createImageData(cv.width,cv.height), s=data.data, o=out.data;
+    for(let i=0;i<s.length;i+=4){ let r=244,gg=243,b=238; const a=[s[i]/255,s[i+1]/255,1-s[i+2]/255];
+      for(let k=0;k<3;k++){ if(!on[k]) continue; const t=a[k]; r+=(col[k][0]-r)*t; gg+=(col[k][1]-gg)*t; b+=(col[k][2]-b)*t; }
+      o[i]=r; o[i+1]=gg; o[i+2]=b; o[i+3]=255; }
+    g.putImageData(out,0,0); }
+  $$('[data-ch]').forEach(btn=>btn.addEventListener('click',()=>{ const k=+btn.dataset.ch; on[k]=on[k]?0:1; btn.setAttribute('aria-pressed',!!on[k]); draw(); })); }
+
+if(!window.THREE){ $$('[data-state]').forEach(e=>e.textContent='three.js не загрузился'); return; }
+
+// ---------- общий движок: материалы и загрузка как на сайте ----------
+try{ window.createImageBitmap=undefined; }catch(e){}
+const loader=new THREE.GLTFLoader();
+const lin=h=>'vec3('+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return (v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)).toFixed(4);}).join(',')+')';
+const TERR=lin('#F4F3EE'), DOT=lin('#D3D8D4'), SHALLOW=lin('#E6F6F7'), LAWN=lin('#D5EBC9'), LAWN2=lin('#E1F2D8');
+const UPX={value:0.1}, UMASK={value:null}, UH={value:[]}, UT={value:0};
+UMASK.value=new THREE.TextureLoader().load('../map/paths.png'); UMASK.value.flipY=false; UMASK.value.minFilter=UMASK.value.magFilter=THREE.LinearFilter; UMASK.value.generateMipmaps=false;
+HOUSES.forEach(h=>UH.value.push(new THREE.Vector3((h.min[0]+h.max[0])/2,(h.min[2]+h.max[2])/2,Math.max(h.max[0]-h.min[0],h.max[2]-h.min[2])*0.5+1)));
+function patch(mat,kind){
+  mat.customProgramCacheKey=()=>kind;
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.uPx=UPX; sh.uniforms.uMask=UMASK; sh.uniforms.uH=UH; sh.uniforms.uT=UT;
+    sh.vertexShader='varying vec3 vWp;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.0)).xyz;');
+    let f='varying vec3 vWp;uniform float uPx;\nuniform sampler2D uMask;uniform vec3 uH[9];uniform float uT;float gTerr;\nfloat dotMask(vec2 p){vec2 g=fract(p/0.2)-.5;float m=1.-smoothstep(.2-uPx*3.2,.2+uPx*3.2,length(g));return mix(m,.12,smoothstep(.02,.07,uPx));}\n'+sh.fragmentShader;
+    if(kind==='land') f=f.replace('#include <map_fragment>','#include <map_fragment>\n gTerr=step(distance(diffuseColor.rgb,'+TERR+'),0.05);\n vec2 mu=(vWp.xz+vec2(125.,110.))/vec2(250.,220.); if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.&&gTerr>.5){ vec4 mk=texture2D(uMask,mu); float stripe=step(.5,fract((vWp.x+vWp.z)/2.6)); diffuseColor.rgb=mix(diffuseColor.rgb,mix('+LAWN+','+LAWN2+',stripe),smoothstep(.35,.6,mk.g)); diffuseColor.rgb=mix(diffuseColor.rgb,'+DOT+',dotMask(vWp.xz)*smoothstep(.25,.6,mk.r)); }');
+    if(kind==='land') f=f.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float co=0.; for(int i=0;i<9;i++){ vec2 dd=(vWp.xz-uH[i].xy)/uH[i].z; co+=exp(-dot(dd,dd)*2.2); } gl_FragColor.rgb*=1.-.085*min(co,1.)*gTerr;');
+    if(kind==='water') f=f.replace('#include <map_fragment>','#include <map_fragment>\n vec2 wu=(vWp.xz+vec2(125.,110.))/vec2(250.,220.); wu=abs(mod(wu+1.,2.)-1.); float shl=texture2D(uMask,wu).b; diffuseColor.rgb=mix(diffuseColor.rgb,'+SHALLOW+',smoothstep(.1,.95,shl)*.8); float ww=fract(shl*3.5-uT*.05); float ring=smoothstep(0.,.07,ww)*smoothstep(.2,.09,ww); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),ring*smoothstep(.3,.85,shl)*.5);');
+    if(kind==='obj'||kind==='tree') f=f.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','vec3 rr=reflect(-geometry.viewDir,geometry.normal); float gls=(1.-roughnessFactor)*(1.-roughnessFactor); float fr=mix(.05,1.,pow(1.-saturate(dot(geometry.normal,geometry.viewDir)),5.)); vec3 F0=mix(vec3(fr),diffuseColor.rgb,metalnessFactor); vec3 sky=mix(vec3(.62,.6,.56),vec3(1.),smoothstep(-.4,.7,rr.y)); outgoingLight+=F0*gls*(sky*(.35+.65*metalnessFactor)+1.6*smoothstep(.8,.97,dot(rr,normalize(vec3(.35,.62,.7)))));\n gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+    sh.fragmentShader=f;
+  };
+  mat.needsUpdate=true;
+}
+function prep(root,kind){ root.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; const m=o.material; if(kind==='land'){ m.metalness=0; m.roughness=1; m.metalnessMap=m.roughnessMap=null; } else if(m.name!=='Painted matte') m.metalness=0.62; m.side=THREE.DoubleSide; patch(m,kind); for(const t of [m.map,m.roughnessMap,m.metalnessMap]) if(t){ t.minFilter=t.magFilter=THREE.NearestFilter; t.generateMipmaps=false; } } }); }
+const cache={};
+function get(file){ return cache[file]||(cache[file]=new Promise(res=>loader.load('../map/'+file+'.json',gl=>{ prep(gl.scene,file==='land'?'land':file==='TreeHouse_body'?'tree':'obj'); res(gl.scene); },undefined,()=>res(null)))); }
+let HMc=null;
+function heightMap(land){ if(HMc) return HMc; if(!land) return null; land.updateMatrixWorld(true);
+  const X0=-125,Z0=-110,C=2,NX=125,NZ=110, g=new Float32Array(NX*NZ).fill(-10), v=new THREE.Vector3();
+  land.traverse(o=>{ if(!o.isMesh) return; const a=o.geometry.attributes.position, arr=a.array, n=a.normalized?(arr instanceof Int16Array?1/32767:arr instanceof Int8Array?1/127:arr instanceof Uint16Array?1/65535:arr instanceof Uint8Array?1/255:1):1, st=a.data?a.data.stride:a.itemSize, off=a.offset||0;
+    for(let i=0;i<a.count;i++){ const j=i*st+off; v.set(arr[j]*n,arr[j+1]*n,arr[j+2]*n).applyMatrix4(o.matrixWorld); const ix=Math.floor((v.x-X0)/C), iz=Math.floor((v.z-Z0)/C); if(ix<0||iz<0||ix>=NX||iz>=NZ) continue; const k=iz*NX+ix; if(v.y>g[k]) g[k]=v.y; } });
+  HMc=(x,z)=>{ const ix=Math.floor((x-X0)/C), iz=Math.floor((z-Z0)/C); if(ix<0||iz<0||ix>=NX||iz>=NZ) return -10; return g[iz*NX+ix]; };
+  return HMc; }
+const bodyFile=h=>h.file==='MillHouse'?'mill':h.file+'_body', partFile=(h,p)=>p.id==='blades'?'blades':h.file+'_'+p.id;
+
+const DIR=new THREE.Vector3(1,0.86,1).normalize(), SUN=new THREE.Vector3(-0.55,1,0.35).normalize();
+const views=[];
+function makeView(id,o){
+  const host=document.getElementById(id), canvas=document.createElement('canvas'); host.prepend(canvas);
+  let renderer; try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true}); }catch(e){ host.querySelector('[data-state]').textContent='WebGL недоступен'; return null; }
+  renderer.setClearColor(0xe9f0f1,1); renderer.outputEncoding=THREE.sRGBEncoding;
+  if(o.shadow&&!LITE){ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; }
+  const scene=new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xf4f7ff,0xd3daf0,0.52));
+  const sun=new THREE.DirectionalLight(0xffedd2,0.74); scene.add(sun,sun.target);
+  if(o.shadow){ sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.0006; sun.shadow.radius=3; }
+  if(o.water){ const w=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshStandardMaterial({color:0xbfe0ee,roughness:1,metalness:0})); w.rotation.x=-Math.PI/2; w.position.y=-0.3; w.receiveShadow=true; patch(w.material,'water'); scene.add(w); }
+  const v={host,renderer,scene,sun,W:1,H:1,vis:false,state:host.querySelector('[data-state]'),ortho:new THREE.OrthographicCamera(-1,1,1,-1,1,1200),persp:new THREE.PerspectiveCamera(40,1,0.1,2000)};
+  const rs=()=>{ v.W=host.clientWidth; v.H=host.clientHeight; renderer.setPixelRatio(LITE?.5:Math.min(devicePixelRatio||1,2)); renderer.setSize(v.W,v.H,false); };
+  new ResizeObserver(rs).observe(host); rs();
+  new IntersectionObserver(es=>{ v.vis=es[0].isIntersecting; if(v.vis&&v.onShow&&!v.shown){ v.shown=true; v.onShow(); } },{rootMargin:'200px'}).observe(host);
+  views.push(v); return v;
+}
+function orthoAt(v,t,hh,dir){ const c=v.ortho, asp=v.W/v.H; c.left=-hh*asp; c.right=hh*asp; c.top=hh; c.bottom=-hh; c.position.copy(t).addScaledVector(dir||DIR,500); c.lookAt(t); c.updateProjectionMatrix(); UPX.value=2*hh/v.H;
+  const ext=hh*Math.max(asp,1)*1.5+20, sc=v.sun.shadow.camera; v.sun.target.position.copy(t); v.sun.position.copy(t).addScaledVector(SUN,400); sc.left=-ext; sc.right=ext; sc.top=ext; sc.bottom=-ext; sc.near=50; sc.far=900; sc.updateProjectionMatrix(); v.sun.shadow.normalBias=ext/400; }
+async function addLand(v){ const land=await get('land'); if(!land) { v.state.textContent='Карта не загрузилась'; return; }
+  const main=land.clone(); v.land=main; v.scene.add(main); for(let ix=-2;ix<=2;ix++) for(let iz=-2;iz<=2;iz++){ if(!ix&&!iz) continue; const c=land.clone(); c.scale.set(ix%2?-1:1,1,iz%2?-1:1); c.position.set(ix*250,0,iz*220); v.scene.add(c); } }
+function makeHouse(h,place){ const g=new THREE.Group(); if(place){ g.position.set(h.x,h.y,h.z); g.rotation.y=h.rot; }
+  const H={h,group:g,hop:0,parts:h.parts.map(p=>{ const pv=new THREE.Group(); pv.position.fromArray(p.p); if(p.id==='daisy') pv.position.z+=.05; g.add(pv); return {p,pivot:pv,axis:new THREE.Vector3().fromArray(p.ax),ang:0,vel:0,amp:0}; }),ready:false};
+  H.load=(async()=>{ const b=await get(bodyFile(h)); if(b) g.add(b.clone()); for(const P of H.parts){ const m=await get(partFile(h,P.p)); if(m){ const c=m.clone(); c.position.fromArray(P.p.p).multiplyScalar(-1); P.pivot.add(c); } } H.ready=true; })();
+  return H; }
+function animHouse(H,dt,t){ H.hop*=Math.exp(-dt*3.2); const sq=1+Math.sin(t*14)*0.06*H.hop; H.group.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
+  const idle=reduce?0:1;
+  for(const P of H.parts){ const p=P.p; P.vel*=Math.exp(-dt*1.4); P.amp*=Math.exp(-dt*0.9);
+    if(p.mode==='spin'){ P.ang+=(p.a*idle+P.vel)*dt; P.pivot.setRotationFromAxisAngle(P.axis,P.ang); }
+    else if(p.mode==='kick'){ P.ang+=P.vel*dt; P.pivot.setRotationFromAxisAngle(P.axis,P.ang+Math.sin(t*p.w)*p.a*idle); }
+    else if(p.mode==='swing'){ P.pivot.setRotationFromAxisAngle(P.axis,Math.sin(t*p.w*(1+P.amp*.6))*p.a*(idle+P.amp*3.2)); }
+    else if(p.mode==='pendulum'){ P.pivot.setRotationFromAxisAngle(P.axis,Math.sin(t*4)*P.amp*.38); }
+    else if(p.mode==='bob'){ P.pivot.position.y=p.p[1]+Math.max(0,Math.sin(t*p.w*(1+P.amp)))*p.a*(idle+P.amp*4); } } }
+function kick(H){ H.hop=1; for(const P of H.parts){ if(P.p.mode==='spin') P.vel+=14*Math.sign(P.p.a); else if(P.p.mode==='kick') P.vel+=11; else P.amp=1; } }
+const center=h=>new THREE.Vector3((h.min[0]+h.max[0])/2,h.min[1]+(h.max[1]-h.min[1])*0.4,(h.min[2]+h.max[2])/2);
+const span=h=>Math.max(h.max[0]-h.min[0],h.max[2]-h.min[2],(h.max[1]-h.min[1])*1.2);
+const ease=e=>e*e*e*(e*(e*6-15)+10), eo=x=>1-Math.pow(1-x,3), cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+// ---------- 2. мастерская: дом на своём участке общей долины ----------
+{ const v=makeView('v-model',{shadow:true,water:false}); if(v){
+  const clay=new THREE.MeshStandardMaterial({color:0xe9e4da,roughness:1,metalness:0,side:THREE.DoubleSide}), hot=new THREE.MeshStandardMaterial({color:0xff5a36,roughness:.8,metalness:0,side:THREE.DoubleSide}),
+        wire=new THREE.MeshBasicMaterial({color:0x1c211f,wireframe:true,transparent:true,opacity:.28}), wireHot=new THREE.MeshBasicMaterial({color:0xff5a36,wireframe:true});
+  let cur=null, mode='color', yaw=.7, pitch=.42, dist=26, drag=null, idleT=0, sel=-1, fly=null;
+  const tgt=new THREE.Vector3(0,2,0), HS=[];
+  const pills=$('#m-houses'); pills.innerHTML=HOUSES.map((h,i)=>'<button class="pill" type="button" data-i="'+i+'" aria-pressed="false">'+owners[i]+'</button>').join('');
+  function setMode(H,m){ H.group.traverse(o=>{ if(!o.isMesh) return; if(!o.userData.orig) o.userData.orig=o.material; let inPart=false; for(let p=o.parent;p;p=p.parent) if(p.userData.part) inPart=true;
+      o.material=m==='color'?o.userData.orig:m==='clay'?(inPart?hot:clay):(inPart?wireHot:wire); }); }
+  function applyMode(){ HS.forEach(H=>setMode(H,H===cur?mode:'color')); }
+  async function pick(i){ if(i===sel)return; sel=i; $('#compare-versions').href='versions.html#'+HOUSES[i].file;
+    const compare=HOUSES[i].file==='StoneHouse';
+    $('#frame-reference').hidden=!compare;$('.compare-pair').classList.toggle('solo',!compare);
+    v.state.textContent='Модель загружается…';
+    if(!HS[i]){
+      const model=makeHouse(HOUSES[i],false);model.group.visible=false;
+      model.parts.forEach(part=>part.pivot.userData.part=true);v.scene.add(model.group);HS[i]=model;
+    }
+     $$('#m-houses .pill').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i)); const h=HOUSES[i], H=HS[i];
+    $('#m-act').textContent=h.btn+' ↻'; await H.load; if(sel!==i)return; v.state.textContent=''; HS.forEach(model=>model.group.visible=model===H);
+    const box=new THREE.Box3().setFromObject(H.group), sz=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3()); c.y=Math.max(c.y,1.2);
+    const d=Math.max(sz.y*1.45,Math.max(sz.x,sz.z)/v.persp.aspect)*1.55+2;
+    let yb=h.file==='StoneHouse'?.42:.7, pB=.32;
+    while(yb-yaw>Math.PI) yb-=2*Math.PI; while(yaw-yb>Math.PI) yb+=2*Math.PI;
+    fly={t:0,dur:cur?1.8:0.01,a:tgt.clone(),b:c,da:dist,db:d,ya:yaw,yb,pa:pitch,pb:pB,arc:cur?Math.min(40,tgt.distanceTo(c)*.35):0};
+    cur=H; applyMode();
+    let tri=0; H.group.traverse(o=>{ if(o.isMesh){ const g=o.geometry; tri+=(g.index?g.index.count:g.attributes.position.count)/3; } });
+    const pb=h.parts.reduce((s,p)=>s+(SIZES[partFile(h,p)]||0),0);
+    $('#m-cap').textContent=Math.round(tri).toLocaleString('ru-RU')+' треуг. · дом '+mb(SIZES[bodyFile(h)])+' МБ · деталь '+Math.round(pb/1000)+' КБ'; }
+  pills.addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(b) pick(+b.dataset.i); });
+  $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.mode; $$('[data-mode]').forEach(o=>o.setAttribute('aria-pressed',o===b)); applyMode(); }));
+  $('#m-act').addEventListener('click',()=>{ if(cur) kick(cur); });
+  const el=v.renderer.domElement; el.style.touchAction='pan-y'; el.style.cursor='grab';
+  el.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,yaw,pitch}; el.setPointerCapture(e.pointerId); el.style.cursor='grabbing'; });
+  el.addEventListener('pointermove',e=>{ if(!drag) return; yaw=drag.yaw-(e.clientX-drag.x)*.008; pitch=cl(drag.pitch+(e.clientY-drag.y)*.005,.16,1.2); idleT=0; if(fly) fly.yb=yaw; });
+  const up=()=>{ drag=null; el.style.cursor='grab'; }; el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  v.onShow=()=>pick(chosenHouse);
+  v.update=(dt,t)=>{ if(cur)animHouse(cur,dt,t); idleT+=dt;
+    let lift=0;
+    if(fly){ fly.t+=dt; const k=cl(fly.t/fly.dur,0,1), e=ease(k); tgt.lerpVectors(fly.a,fly.b,e); dist=fly.da+(fly.db-fly.da)*e; if(!drag){ yaw=fly.ya+(fly.yb-fly.ya)*e; pitch=fly.pa+(fly.pb-fly.pa)*e; } lift=Math.sin(Math.PI*e)*fly.arc; if(k>=1){ fly=null; if(cur) cur.hop=1; } }
+
+    const c=v.persp, D=dist+lift; c.aspect=v.W/v.H; c.position.set(tgt.x+Math.sin(yaw)*Math.cos(pitch)*D,tgt.y+Math.sin(pitch)*D+lift*.6,tgt.z+Math.cos(yaw)*Math.cos(pitch)*D); c.lookAt(tgt); c.updateProjectionMatrix();
+    const ext=Math.max(30,D*1.2), sc=v.sun.shadow.camera; v.sun.target.position.copy(tgt); v.sun.position.copy(tgt).addScaledVector(SUN,400); sc.left=-ext; sc.right=ext; sc.top=ext; sc.bottom=-ext; sc.near=50; sc.far=900; sc.updateProjectionMatrix(); v.sun.shadow.normalBias=ext/400;
+    UPX.value=.03; v.cam=c; }; } }
+
+// ---------- 1b. скролл-пролёт по лотам ----------
+{ const v=makeView('v-lots',{shadow:true,water:true}); if(v){ const HS=[]; let prog=0, sm=0, lastLot=-1; const cards=$$('.lotc'), dots=$$('#l-dots i'), tag=$('#l-tag');
+  const Y=new THREE.Vector3(0,1,0);
+  const dirFor=h=>DIR.clone().applyAxisAngle(Y,h.rot);
+  function measure(){ const mid=innerHeight*.5; let best=0, bd=1e9; const cs=cards.map(c=>{ const r=c.getBoundingClientRect(); return r.top+r.height/2; });
+    cs.forEach((y,i)=>{ const d=Math.abs(y-mid); if(d<bd){ bd=d; best=i; } });
+    let i=best, f=0; if(cs[i]<mid&&i<cs.length-1) f=(mid-cs[i])/(cs[i+1]-cs[i]); else if(cs[i]>mid&&i>0){ i=i-1; f=(mid-cs[i])/(cs[i+1]-cs[i]); }
+    prog=cl(i+cl(f,0,1),0,cards.length-1); }
+  addEventListener('scroll',measure,{passive:true}); addEventListener('resize',measure);
+  $('#lots').addEventListener('click',e=>{ const b=e.target.closest('[data-kick]'); if(b&&HS[+b.dataset.kick]) kick(HS[+b.dataset.kick]); });
+  v.onShow=async()=>{ await addLand(v); for(const h of HOUSES){ const H=makeHouse(h,true); v.scene.add(H.group); HS.push(H); } await HS[0].load; v.state.textContent=''; measure(); sm=prog; };
+  const T=new THREE.Vector3(), D=new THREE.Vector3();
+  v.update=(dt,t)=>{ HS.forEach(H=>animHouse(H,dt,t)); sm+=(prog-sm)*(1-Math.exp(-dt*(reduce?30:3.2)));
+    const N=HOUSES.length, i=Math.min(N-2,Math.floor(sm)), f=sm-i, hi=HOUSES[i], hj=HOUSES[i+1], e=ease(cl((f-.15)/.7,0,1));
+    T.lerpVectors(center(hi),center(hj),e); D.lerpVectors(dirFor(hi),dirFor(hj),e).normalize();
+    const ha=span(hi)*0.8+3, hb=span(hj)*0.8+3; let hh=Math.exp(Math.log(ha)+(Math.log(hb)-Math.log(ha))*e); hh*=1+Math.sin(Math.PI*e)*Math.min(1.8,center(hi).distanceTo(center(hj))/60);
+    orthoAt(v,T,hh,D); v.cam=v.ortho;
+    const k=Math.round(sm); if(k!==lastLot){ lastLot=k; cards.forEach((c,ci)=>c.classList.toggle('on',ci===k)); dots.forEach((d,di)=>d.classList.toggle('on',di===k)); tag.textContent='Лот '+String(k+1).padStart(2,'0')+' · '+HOUSES[k].short; if(HS[k]) HS[k].hop=1; } }; } }
+
+// ---------- 3. сборка генплана ----------
+{ const v=makeView('v-build',{shadow:true,water:true}); if(v){ const HS=[]; let t0=null; const cap=$('#b-cap');
+  v.onShow=async()=>{ await addLand(v); v.state.textContent='';
+    for(const h of HOUSES){ const H=makeHouse(h,true); H.group.visible=false; v.scene.add(H.group); HS.push(H); }
+    await Promise.all(HS.map(H=>H.load)); t0=performance.now()/1000; };
+  $('#b-again').addEventListener('click',()=>{ if(HS.length) t0=performance.now()/1000; });
+  v.update=(dt,t)=>{ const now=performance.now()/1000; let last=-1;
+    HS.forEach((H,i)=>{ animHouse(H,dt,t); if(t0===null){ H.group.visible=false; return; } const k=(now-t0-0.4-i*0.55)/0.7;
+      if(k<0){ H.group.visible=false; return; } H.group.visible=true; last=i; const e=cl(k,0,1);
+      H.group.position.y=H.h.y+(1-eo(e))*28; if(k>=1&&!H.landed){ H.landed=true; H.hop=1; } if(k<1) H.landed=false; });
+    if(t0!==null){ if(last<0) cap.textContent='Пустая долина: только land.json'; else { const h=HOUSES[last]; cap.textContent=String(last+1).padStart(2,'0')+' '+h.short+' · x '+h.x.toFixed(1)+' z '+h.z.toFixed(1)+' · поворот '+Math.round(h.rot*180/Math.PI)+'°'; } }
+    orthoAt(v,new THREE.Vector3(-8,0,6),v.W<600?100:78); v.cam=v.ortho; }; } }
+
+// ---------- 4. пролёт: облёт против изометрии ----------
+{ const v=makeView('v-tour',{shadow:true,water:true}); if(v){ const HS=[]; let mode='ortho'; const HOLD=4, cap=$('#t-cap'), tag=$('#t-tag');
+  v.onShow=async()=>{ await addLand(v); for(const h of HOUSES){ const H=makeHouse(h,true); v.scene.add(H.group); HS.push(H); } await Promise.all(HS.map(H=>H.load)); v.state.textContent=''; };
+  $$('[data-cam]').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.cam; $$('[data-cam]').forEach(o=>o.setAttribute('aria-pressed',o===b)); tag.textContent=mode==='ortho'?'Финал · изометрия':'Версия 1 · облёт с перспективой'; }));
+  const A=new THREE.Vector3(), B=new THREE.Vector3(), T=new THREE.Vector3(), P1=new THREE.Vector3(), P2=new THREE.Vector3();
+  function orbitPos(h,a,out){ const c=center(h), r=span(h)*1.05+7; return out.set(c.x+Math.cos(a)*r,c.y+(h.max[1]-h.min[1])*0.7+4.5,c.z+Math.sin(a)*r); }
+  v.update=(dt,t)=>{ HS.forEach(H=>animHouse(H,dt,t)); const N=HOUSES.length, u=t/HOLD, i=Math.floor(u)%N, j=(i+1)%N, f=u-Math.floor(u);
+    const e=ease(cl((f-.62)/.38,0,1)), hi=HOUSES[i], hj=HOUSES[j], k=e<.5?i:j;
+    cap.textContent='Лот '+String(k+1).padStart(2,'0')+' · '+HOUSES[k].name;
+    if(mode==='ortho'){ A.copy(center(hi)); B.copy(center(hj)); T.lerpVectors(A,B,e); const ha=span(hi)*0.72+2.5, hb=span(hj)*0.72+2.5;
+      let hh=Math.exp(Math.log(ha)+(Math.log(hb)-Math.log(ha))*e); hh*=1+Math.sin(Math.PI*e)*Math.min(1.6,A.distanceTo(B)/70); orthoAt(v,T,hh); v.cam=v.ortho; }
+    else { const c=v.persp; c.aspect=v.W/v.H; const ai=t*0.9+i*1.7, aj=t*0.9+j*1.7; orbitPos(hi,ai,P1); orbitPos(hj,aj,P2); c.position.lerpVectors(P1,P2,e); T.lerpVectors(center(hi),center(hj),e); c.lookAt(T); c.updateProjectionMatrix();
+      v.sun.target.position.copy(T); v.sun.position.copy(T).addScaledVector(SUN,400); const sc=v.sun.shadow.camera; sc.left=-60; sc.right=60; sc.top=60; sc.bottom=-60; sc.near=50; sc.far=900; sc.updateProjectionMatrix(); UPX.value=.03; v.cam=c; } }; } }
+
+// ---------- общий цикл ----------
+let last=performance.now(); const t0=last;
+function frame(now){ const dt=Math.min(.1,(now-last)/1000), t=(now-t0)/1000; last=now; UT.value=reduce?0:t;
+  for(const v of views){ if(!v.vis||!v.update) continue; v.update(dt,t); if(v.cam) v.renderer.render(v.scene,v.cam); }
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
